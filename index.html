@@ -192,6 +192,13 @@ body[data-view="p"] .live{display:none}
 .next span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:10.5px;line-height:1.5;color:var(--dim);word-break:keep-all}
 .endact{margin:14px 0 2px}
 
+/* ---------- comments ---------- */
+.cmts{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line-soft)}
+.cmtshead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.cmtshead h3{margin:0;font-size:13.5px;font-weight:900;letter-spacing:-.35px}
+.cmtsrc{font-size:9.5px;color:var(--dim);letter-spacing:-.1px}
+.cmts .utterances{max-width:none;margin:0}
+
 /* ---------- about ---------- */
 .about h1{font-size:23px;line-height:1.4}
 .lead{margin:6px 0 18px;font-size:14.5px;line-height:1.8;color:var(--txt-2);letter-spacing:-.25px;word-break:keep-all}
@@ -292,9 +299,6 @@ var POSTS = [
   image: 'images/clara-phillips.jpg',
   title: '15센트 장도리를 산 쇼걸 — “이걸로 사람 죽일 수 있어요?”',
   hook: '남편의 불륜 소문을 확인하러 다니던 아내가 잡화점에 들렀다. 값은 15센트. 그녀는 점원에게 물었다. 이걸로 사람을 죽일 수 있느냐고. 점원은 농담인 줄 알고 대답했다.',
-  views: 5840,
-  comments: 21,
-  likes: 94,
   time: '3분 전',
   read: '8분',
   facts: [
@@ -347,9 +351,6 @@ var POSTS = [
   image: 'images/ruth-snyder.jpg',
   title: '“도와줘, 맘시” — 남편이 깨어나자 아내가 방으로 들어왔다',
   hook: '1927년 3월 20일 새벽, 퀸즈의 침실. 코르셋 세일즈맨이 남편의 머리에 창틀 추를 내리쳤다. 한 번으로 끝나지 않았다. 그는 아내를 불렀고, 아내가 나머지를 마무리했다.',
-  views: 7120,
-  comments: 26,
-  likes: 118,
   time: '22분 전',
   read: '9분',
   facts: [
@@ -402,9 +403,6 @@ var POSTS = [
   image: 'images/jean-harris.jpg',
   title: '14년을 만난 여자, 욕실에서 남의 헤어롤을 보고 총을 꺼냈다',
   hook: '명문 여학교 교장이 밤에 차를 몰고 남자의 저택에 도착했다. 손에는 권총이 있었다. 그녀가 나중에 한 말은 이랬다. 자기를 죽이러 갔다고.',
-  views: 3960,
-  comments: 14,
-  likes: 71,
   time: '48분 전',
   read: '9분',
   facts: [
@@ -456,9 +454,6 @@ var POSTS = [
   image: 'images/stephanie-lazarus.jpg',
   title: '신혼집에서 물어뜯긴 팔 — 23년 뒤 그 이빨 자국이 여경을 지목했다',
   hook: '결혼 3개월 된 여자가 집에서 숨졌다. 경찰은 강도 두 명의 소행으로 결론지었다. 진범은 같은 경찰서에서 23년 동안 승진을 거듭하고 있었다.',
-  views: 6310,
-  comments: 19,
-  likes: 103,
   time: '1시간 전',
   read: '8분',
   facts: [
@@ -511,9 +506,6 @@ var POSTS = [
   image: 'images/carolyn-warmus.jpg',
   title: '아내를 아홉 발 쏜 뒤, 같은 밤 유부남과 라운지에서 술을 마셨다',
   hook: '1989년 1월 15일 저녁. 백만장자 딸이자 초등학교 교사인 그녀는 동료 교사의 집에 갔다. 아내가 혼자 있는 시간이었다. 두 시간 뒤 그녀는 그 남자와 라운지에 앉아 있었다.',
-  views: 4275,
-  comments: 17,
-  likes: 88,
   time: '2시간 전',
   read: '8분',
   facts: [
@@ -567,9 +559,6 @@ var POSTS = [
   image: 'images/pamela-smart.jpg',
   title: '22살 유부녀 교직원과 15살 제자 — “흰 소파에 피 튀기면 안 돼”',
   hook: '남편이 귀가하는 시간을 알려 줬고, 강도처럼 꾸미라고 일렀다. 그리고 조건을 하나 붙였다. 찌르지 말고 쏘라고. 흰 가구에 피가 튀면 안 된다고.',
-  views: 31840,
-  comments: 88,
-  likes: 512,
   time: '3시간 전',
   read: '8분',
   facts: [
@@ -623,9 +612,6 @@ var POSTS = [
   image: 'images/carl-tanzler.jpg',
   title: '죽은 22세 연인을 무덤에서 꺼내 7년간 침대에 둔 남자',
   hook: '1933년 4월의 밤, 50대 방사선 기사가 장난감 수레를 끌고 묘지에 들어갔다. 다음 날부터 그의 집 침대에는 여자가 누워 있었다. 7년 동안, 아무도 몰랐다.',
-  views: 24780,
-  comments: 64,
-  likes: 441,
   time: '4시간 전',
   read: '8분',
   facts: [
@@ -678,9 +664,6 @@ var POSTS = [
   image: 'images/betty-broderick.jpg',
   title: '내연녀와 함께 누운 신혼 침실, 새벽 5시 30분의 총성',
   hook: '딸의 열쇠를 몰래 복사해 두었다. 그날 새벽, 현관을 열고 계단을 올라가 침실 문을 열었다. 남편은 전화를 잡으려다 엎드러졌고, 그녀는 전화선을 뽑아 복도에 던졌다.',
-  views: 28410,
-  comments: 71,
-  likes: 468,
   time: '5시간 전',
   read: '9분',
   facts: [
@@ -732,9 +715,6 @@ var POSTS = [
   image: 'images/kanae-kijima.jpg',
   title: '요리와 욕망으로 홀린 여자, 연탄불로 세 사람을 지웠다',
   hook: '결혼정보 사이트에서 그녀는 요리를 잘하고 피아노를 치는 여자였다. 만난 남자들은 돈을 보냈고, 몇 달 뒤 차 안과 집 안에서 숨진 채 발견됐다. 셋 다 자살처럼 보였다.',
-  views: 26930,
-  comments: 79,
-  likes: 452,
   time: '6시간 전',
   read: '8분',
   facts: [
@@ -786,9 +766,6 @@ var POSTS = [
   image: 'images/dalia-dippolito.jpg',
   title: '“5,000% 확실해요” — 카메라 앞에서 남편의 죽음을 주문한 신혼 6개월',
   hook: '남편을 죽여 달라고 청부업자를 만났다. 값은 7,000달러, 알리바이는 헬스장. 그런데 청부업자는 경찰이었고, 카메라는 TV 쇼 제작진 것이었다. 경찰은 그녀에게 남편이 죽었다고 알렸다.',
-  views: 23560,
-  comments: 58,
-  likes: 389,
   time: '7시간 전',
   read: '7분',
   facts: [
@@ -841,9 +818,6 @@ var POSTS = [
   image: 'images/nowak-parking.jpg',
   title: '우주비행사가 1,500km를 달려온 이유는, 다른 여자의 차 문을 열기 위해서였다',
   hook: '검은 가발, 고춧가루 스프레이, BB탄 권총, 망치와 칼. 새벽의 올랜도 공항 주차장. NASA 우주비행사가 이걸 챙겨 휴스턴에서 내려왔다.',
-  views: 22340,
-  comments: 61,
-  likes: 418,
   time: '8시간 전',
   read: '7분',
   facts: [
@@ -895,9 +869,6 @@ var POSTS = [
   image: 'images/durst-mic.jpg',
   title: '화장실에서 혼잣말한 한 문장 — 마이크는 꺼진 줄 알았다',
   hook: '재벌 상속남은 25시간의 인터뷰를 끝까지 버텼다. 그리고 화장실에 들어가, 옷에 단 무선 마이크를 그대로 둔 채 중얼거렸다. 방영 하루 전 밤, 경찰이 호텔 문을 두드렸다.',
-  views: 19870,
-  comments: 47,
-  likes: 366,
   time: '9시간 전',
   read: '8분',
   facts: [
@@ -949,9 +920,6 @@ var POSTS = [
   image: 'images/boone-suitcase-night.jpg',
   title: '캐리어 안에서 “숨을 못 쉬겠다”고 한 남자, 그 영상은 여자가 찍었다',
   hook: '지퍼를 잠그고, 웃으면서 촬영했다. 남자는 이름을 부르며 숨을 못 쉬겠다고 했다. 여자는 그를 두고 2층으로 올라가 잠들었다.',
-  views: 26110,
-  comments: 73,
-  likes: 489,
   time: '11시간 전',
   read: '7분',
   facts: [
@@ -1002,9 +970,6 @@ var POSTS = [
   year: '1990',
   title: '경찰 제복을 입은 두 남자, 81분 만에 5억 달러를 들고 사라졌다',
   hook: '1990년 3월 18일 새벽. 보스턴의 작은 미술관에 “신고 접수됐다”며 경찰이 찾아왔다. 경비원은 문을 열어 줬다. 그 순간 세계 미술사 최대 미제 사건이 시작됐다.',
-  views: 12760,
-  comments: 31,
-  likes: 271,
   time: '13시간 전',
   read: '7분',
   facts: [
@@ -1051,9 +1016,6 @@ var POSTS = [
   year: '1911',
   title: '세계에서 가장 유명한 그림은, 도둑에게 훔쳐진 뒤에 유명해졌다',
   hook: '1911년 8월 21일 월요일, 루브르는 휴관이었다. 흰 작업복을 입은 남자가 벽에서 그림을 떼어 품에 넣고 걸어 나왔다. 26시간 동안 아무도 몰랐다.',
-  views: 15230,
-  comments: 28,
-  likes: 246,
   time: '15시간 전',
   read: '6분',
   facts: [
@@ -1101,9 +1063,6 @@ var POSTS = [
   year: '1785',
   title: '목걸이 하나 때문에 프랑스 왕비가 ‘스캔들의 주인공’이 되었다',
   hook: '2,800캐럿짜리 다이아몬드 목걸이. 왕비는 산 적이 없는데 값은 왕비 앞으로 청구됐다. 위조 편지, 창녀, 그리고 거울의 방에서 벌어진 체포극.',
-  views: 9840,
-  comments: 37,
-  likes: 194,
   time: '어제',
   read: '7분',
   facts: [
@@ -1151,9 +1110,6 @@ var POSTS = [
   year: '1971',
   title: '비 오는 밤, 여객기 뒷문을 열고 뛰어내린 남자 — 55년째 이름이 없다',
   hook: '1971년 11월 24일. 한 남자가 18달러 52센트짜리 비행기 표를 끊고 20달러권 1만 장과 낙하산 네 개를 요구했다. 그리고 밤하늘로 사라졌다.',
-  views: 21050,
-  comments: 56,
-  likes: 402,
   time: '2일 전',
   read: '6분',
   facts: [
@@ -1301,7 +1257,7 @@ var POSTS = [
       + '<span class="ctime">' + p.time + '</span></div>'
       + '<h3 class="clamp2">' + p.title + '</h3>'
       + '<p class="chook clamp2">' + p.hook + '</p>'
-      + '<div class="cmeta"><span>조회 ' + fmtNum(p.views) + '</span><i></i><span>댓글 ' + p.comments + '</span><i></i><span>공감 ' + p.likes + '</span><i></i><span>' + p.read + '</span></div>'
+      + '<div class="cmeta"><span>읽는 데 ' + p.read + '</span><i></i><span>' + p.year + ' · 사실 확인</span></div>'
       + '</div></article>';
   }
 
@@ -1312,11 +1268,7 @@ var POSTS = [
       if (state.cat === 'all' || POSTS[i].cat === state.cat) list.push(POSTS[i]);
     }
     var title = state.cat === 'all' ? '오늘의 사건' : CAT_LABEL[state.cat];
-    var hotId = '';
-    var topViews = 0;
-    for (var t = 0; t < POSTS.length; t++) {
-      if (POSTS[t].views > topViews) { topViews = POSTS[t].views; hotId = POSTS[t].id; }
-    }
+    var hotId = POSTS.length ? POSTS[0].id : '';
     var h = '<section class="feed">';
     h += '<div class="feedhead"><div><h2>' + title + ' <span>(' + list.length + ')</span></h2>'
       + '<p>공개 보도·판결·공식 기록으로 확인한 실화만 올립니다.</p></div>'
@@ -1398,6 +1350,35 @@ var POSTS = [
       + '<span>' + n.hook + '</span></a>';
   }
 
+  /* ---------- 댓글 (Utterances · GitHub Issues 기반 무료 위젯) ---------- */
+  /* GitHub의 'utterances' 앱이 이 저장소에 설치되어 있어야 댓글을 남길 수 있습니다.
+     설치: https://github.com/apps/utterances → Install → legendkim86/legendkim86.github.io 선택
+     설치 전에는 로그인 단계에서 오류가 보이므로, 설치를 마친 뒤 이 값을 true로 바꿉니다. */
+  var COMMENTS_ENABLED = false;
+  var COMMENTS_REPO = 'legendkim86/legendkim86.github.io';
+
+  function commentsHTML(p) {
+    if (!COMMENTS_ENABLED) return '';
+    return '<section class="cmts" id="cmts" aria-label="댓글">'
+      + '<div class="cmtshead"><h3>댓글</h3><span class="cmtsrc">GitHub 계정으로 남길 수 있어요</span></div>'
+      + '<div class="cmtsbody" id="cmtsbody" data-term="dopa:' + p.id + '"></div>'
+      + '</section>';
+  }
+  function mountComments() {
+    var box = document.getElementById('cmtsbody');
+    if (!box || box.getAttribute('data-mounted') === '1') return;
+    box.setAttribute('data-mounted', '1');
+    var term = box.getAttribute('data-term') || '';
+    var s = document.createElement('script');
+    s.src = 'https://utteranc.es/client.js';
+    s.setAttribute('repo', COMMENTS_REPO);
+    s.setAttribute('issue-term', term);
+    s.setAttribute('theme', 'github-dark');
+    s.setAttribute('crossorigin', 'anonymous');
+    s.async = true;
+    box.appendChild(s);
+  }
+
   /* ---------- 글 상세 ---------- */
   function renderPost(p) {
     if (!p) { location.hash = '#/'; return; }
@@ -1414,9 +1395,9 @@ var POSTS = [
     h += '<div class="rtop"><button class="back" type="button" data-back><span aria-hidden="true">←</span> 목록으로</button>'
       + '<span class="rtag" style="color:' + tagColor + ';border-color:' + tagColor + '40;background:' + tagColor + '12">' + CAT_LABEL[p.cat] + '</span></div>';
     h += '<h1>' + p.title + '</h1>';
-    h += '<div class="meta"><b>도파민 아카이브</b><i></i><span>' + p.time + '</span><i></i><span>조회 ' + fmtNum(p.views) + '</span><i></i><span>읽는 데 ' + p.read + '</span></div>';
+    h += '<div class="meta"><b>도파민 아카이브</b><i></i><span>' + p.time + '</span><i></i><span>읽는 데 ' + p.read + '</span><i></i><span>' + p.year + ' · 사실 확인</span></div>';
     h += '<div class="actions">'
-      + '<button class="act" type="button" data-like="' + p.id + '" aria-pressed="' + (liked ? 'true' : 'false') + '"><span class="ico" aria-hidden="true">' + (liked ? '♥' : '♡') + '</span>공감 <b class="n">' + (p.likes + (liked ? 1 : 0)) + '</b></button>'
+      + '<button class="act" type="button" data-like="' + p.id + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="이 글에 공감하기"><span class="ico" aria-hidden="true">' + (liked ? '♥' : '♡') + '</span>공감 <b class="n">–</b></button>'
       + '<button class="act" type="button" data-save="' + p.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><span class="ico" aria-hidden="true">' + (saved ? '★' : '☆') + '</span><span class="lab">' + (saved ? '저장됨' : '저장') + '</span></button>'
       + '<button class="act" type="button" data-share="' + p.id + '"><span class="ico" aria-hidden="true">↗</span>공유</button>'
       + '</div>';
@@ -1439,13 +1420,15 @@ var POSTS = [
       + shopHTML(p)
       + '<p class="disclosure">※ 실제 쿠팡 파트너스 링크 연결 시 표시될 공정위 고지 문구 자리입니다.</p>'
       + sourcesHTML(p)
+      + commentsHTML(p)
       + nextHTML(next)
       + '<div class="endact"><button class="cta ghost" type="button" data-back>다른 사건 보러 가기</button></div>'
       + '</div>';
     h += '</article>';
     appEl.innerHTML = h;
+    syncLike(p.id);
+    mountComments();
   }
-
   /* ---------- 안내 ---------- */
   function renderAbout() {
     var h = '<article class="reader about">';
@@ -1500,19 +1483,76 @@ var POSTS = [
     window.scrollTo({ top: top > 0 ? top : 0, behavior: 'smooth' });
     toast('결말이 열렸습니다');
   }
-  function toggleLike(id, btn) {
-    var p = postById(id);
-    if (!p) return;
-    var i = likedIds.indexOf(id);
-    var on = i < 0;
-    if (on) likedIds.push(id); else likedIds.splice(i, 1);
-    writeLS('dopa.liked.v1', likedIds);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var icon = btn.querySelector('.ico');
+  /* ---------- 공감 (실제 카운터 · Abacus / 무료·CORS 지원) ---------- */
+  /* 카운터 키는 'namespace / 글 id' 단위로 서버에 저장됩니다.
+     그래서 새로고침해도, 다른 기기에서 열어도 같은 숫자가 보입니다. */
+  var LIKE_NS = 'legendkim86.github.io';
+  var LIKE_API = 'https://abacus.jasoncameron.dev';
+
+  function requestJSON(url) {
+    if (!window.fetch) return Promise.reject(new Error('no fetch'));
+    return fetch(url, { mode: 'cors', cache: 'no-store', credentials: 'omit' }).then(function (res) {
+      return res.json().then(
+        function (body) { return { ok: res.ok, status: res.status, body: body }; },
+        function () { return { ok: res.ok, status: res.status, body: null }; }
+      );
+    });
+  }
+  function setLikeCount(btn, n) {
     var num = btn.querySelector('.n');
-    if (icon) icon.textContent = on ? '♥' : '♡';
-    if (num) num.textContent = String(p.likes + (on ? 1 : 0));
-    toast(on ? '공감했어요' : '공감을 취소했어요');
+    if (!num) return;
+    num.setAttribute('data-v', String(n));
+    num.textContent = fmtNum(n);
+  }
+  /* 글을 열 때 서버의 실제 공감 수를 읽어 옵니다. */
+  function syncLike(id) {
+    var btn = document.querySelector('[data-like="' + id + '"]');
+    if (!btn) return;
+    requestJSON(LIKE_API + '/get/' + LIKE_NS + '/' + id).then(function (res) {
+      if (!document.body.contains(btn)) return;
+      var v = (res.body && typeof res.body.value === 'number') ? res.body.value : 0;
+      if (res.status === 404) v = 0;
+      setLikeCount(btn, v);
+    }).catch(function () {
+      if (!document.body.contains(btn)) return;
+      var num = btn.querySelector('.n');
+      if (num && num.getAttribute('data-v') === null) num.textContent = '0';
+    });
+  }
+  /* 공감은 이 브라우저 기준 한 번만 서버에 기록합니다. */
+  function likePost(id, btn) {
+    if (inList(likedIds, id)) { toast('이 글에는 이미 공감했어요'); return; }
+    if (btn.getAttribute('data-busy') === '1') return;
+    btn.setAttribute('data-busy', '1');
+
+    var num = btn.querySelector('.n');
+    var icon = btn.querySelector('.ico');
+    var prev = (num && num.getAttribute('data-v') !== null) ? Number(num.getAttribute('data-v')) : null;
+
+    btn.setAttribute('aria-pressed', 'true');
+    if (icon) icon.textContent = '♥';
+    if (num && prev !== null) setLikeCount(btn, prev + 1);
+
+    requestJSON(LIKE_API + '/hit/' + LIKE_NS + '/' + id).then(function (res) {
+      btn.removeAttribute('data-busy');
+      if (!res.ok || !res.body || typeof res.body.value !== 'number') throw new Error('bad');
+      if (!inList(likedIds, id)) likedIds.push(id);
+      writeLS('dopa.liked.v1', likedIds);
+      if (!document.body.contains(btn)) return;
+      setLikeCount(btn, res.body.value);
+      toast('공감했어요 · 지금 ' + fmtNum(res.body.value) + '명');
+    }).catch(function () {
+      btn.removeAttribute('data-busy');
+      if (!document.body.contains(btn)) return;
+      var already = inList(likedIds, id);
+      btn.setAttribute('aria-pressed', already ? 'true' : 'false');
+      if (icon) icon.textContent = already ? '♥' : '♡';
+      if (num) {
+        if (prev === null) num.textContent = '–';
+        else setLikeCount(btn, prev);
+      }
+      toast('공감을 저장하지 못했어요. 잠시 후 다시 시도해 주세요');
+    });
   }
   function toggleSave(id, btn) {
     var i = savedIds.indexOf(id);
@@ -1611,7 +1651,7 @@ var POSTS = [
     if (rev) { reveal(rev.getAttribute('data-reveal')); return; }
 
     var likeBtn = closest(el, '[data-like]');
-    if (likeBtn) { toggleLike(likeBtn.getAttribute('data-like'), likeBtn); return; }
+    if (likeBtn) { likePost(likeBtn.getAttribute('data-like'), likeBtn); return; }
 
     var saveBtn = closest(el, '[data-save]');
     if (saveBtn) { toggleSave(saveBtn.getAttribute('data-save'), saveBtn); return; }
