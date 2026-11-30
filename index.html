@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<meta name="color-scheme" content="dark">
+<title>도파민 아카이브 — 실화만 올리는 심야 사건 수집소</title>
+<meta name="description" content="공개 보도·판결·공식 기록으로 확인한 실화 사건만 모아 두는 곳. 결말은 광고 시청 없이 바로 열립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="도파민 아카이브 — 실화만 올리는 심야 사건 수집소">
+<meta property="og:description" content="화상회의 화면 속 얼굴이 전부 가짜였다면? 밤에 생각나는 실화만 모았습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2f63'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07080c;
+  --card:#11151d;
+  --card-2:#161b25;
+  --line:#222836;
+  --line-soft:#1a202b;
+  --txt:#eef1f7;
+  --txt-2:#c3cbd9;
+  --sub:#8d97ab;
+  --dim:#79839a;
+  --hot:#ff2f63;
+  --hot-2:#ff8a3c;
+  --amber:#ffc247;
+  --violet:#9b8cff;
+  --mint:#2ee6b6;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:rgba(255,47,99,.35);color:#fff}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(720px 440px at 50% -8%,rgba(255,47,99,.17),transparent 65%),
+    radial-gradient(620px 520px at 106% 6%,rgba(155,140,255,.10),transparent 62%);
+}
+a{color:inherit}
+button{font-family:inherit}
+.phone{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+
+/* ---------- progress ---------- */
+.scrollbar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:2px;z-index:60;pointer-events:none;display:none}
+.scrollbar.on{display:block}
+.scrollbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hot),var(--hot-2));transition:width .1s linear}
+
+/* ---------- header ---------- */
+.headwrap{position:sticky;top:0;z-index:40;background:rgba(7,8,12,.74);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line-soft)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px 11px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:linear-gradient(145deg,#ff2f63,#ff8a3c);box-shadow:0 6px 18px rgba(255,47,99,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+.brandtext{display:block;min-width:0}
+.brandtext b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.55px;line-height:1.1}
+.brandtext small{display:block;font-size:10px;color:var(--dim);margin-top:3px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--hot);background:rgba(255,47,99,.09);border:1px solid rgba(255,47,99,.3);padding:5px 8px;border-radius:999px}
+.live i{width:5px;height:5px;border-radius:50%;background:var(--hot);animation:blink 1.7s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+body[data-view="p"] .live{display:none}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:0 16px 11px;scrollbar-width:none;-ms-overflow-style:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:800;letter-spacing:-.2px;padding:7px 13px;border-radius:999px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.chip b{font-size:9.5px;font-weight:900;color:var(--dim);background:rgba(255,255,255,.06);padding:1px 4px;border-radius:4px}
+.chip[aria-pressed="true"]{background:var(--txt);color:#07080c;border-color:var(--txt)}
+.chip[aria-pressed="true"] b{background:rgba(0,0,0,.12);color:#3a4256}
+
+/* ---------- feed ---------- */
+.feed{padding:16px 16px 0}
+.feedhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 14px}
+.feedhead h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.6px}
+.feedhead h2 span{font-size:11.5px;color:var(--dim);font-weight:800;margin-left:2px}
+.feedhead p{margin:5px 0 0;font-size:11px;line-height:1.5;color:var(--dim);letter-spacing:-.1px}
+.today{flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:.1em;color:var(--sub);border:1px solid var(--line);padding:4px 7px;border-radius:6px;white-space:nowrap}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:13px;padding:12px;width:100%;text-align:left;background:linear-gradient(180deg,var(--card),#0e1219);border:1px solid var(--line-soft);border-radius:16px;cursor:pointer;transition:transform .16s ease,border-color .2s ease}
+.card+.card{margin-top:10px}
+.card:active{transform:scale(.985)}
+.card:hover{border-color:#2c3446}
+.card:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.cover{position:relative;width:96px;min-height:96px;align-self:stretch;border-radius:12px;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cover>span{font-size:33px;line-height:1;filter:drop-shadow(0 5px 12px rgba(0,0,0,.55));transform:translateY(-3px)}
+.cover>em{position:absolute;right:7px;bottom:4px;font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,rgba(0,0,0,0) 1px 4px)}
+.cinfo{min-width:0;display:flex;flex-direction:column;gap:3px;padding-top:2px}
+.crow{display:flex;align-items:center;gap:6px;min-width:0}
+.ctag{font-size:9px;font-weight:900;letter-spacing:-.1px;padding:3px 6px;border-radius:5px;border:1px solid transparent;white-space:nowrap}
+.hot{font-size:8.5px;font-weight:900;letter-spacing:.08em;color:#0a0c12;background:linear-gradient(135deg,#ff2f63,#ffa03c);padding:3px 5px;border-radius:4px}
+.ctime{margin-left:auto;font-size:9.5px;color:var(--dim);white-space:nowrap}
+.card h3{margin:1px 0 0;font-size:14px;line-height:1.44;font-weight:800;letter-spacing:-.4px;color:var(--txt);word-break:keep-all}
+.chook{margin:0;font-size:11px;line-height:1.55;color:var(--sub);letter-spacing:-.15px;word-break:keep-all}
+.cmeta{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden}
+.cmeta i{flex:0 0 auto;width:2px;height:2px;border-radius:50%;background:#394256}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feedfoot{margin:20px 0 4px;padding:15px;border-radius:14px;border:1px dashed var(--line);text-align:center}
+.feedfoot b{display:block;font-size:12px;letter-spacing:-.2px}
+.feedfoot span{display:block;margin-top:4px;font-size:10px;color:var(--dim)}
+.empty{padding:46px 20px;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.85;border:1px dashed var(--line);border-radius:16px;word-break:keep-all}
+.empty b{color:var(--txt)}
+
+/* ---------- article ---------- */
+.reader{padding:14px 16px 6px}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.back{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:var(--sub);font-size:12.5px;font-weight:800;letter-spacing:-.2px;padding:6px 8px 6px 0;cursor:pointer;border-radius:8px}
+.back:hover{color:var(--txt)}
+.rtag{font-size:9.5px;font-weight:900;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035)}
+.reader h1{margin:2px 0 10px;font-size:24px;line-height:1.38;font-weight:900;letter-spacing:-.95px;color:#fff;word-break:keep-all}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:10.5px;color:var(--dim)}
+.meta b{color:var(--txt-2);font-weight:800}
+.meta i{width:2px;height:2px;border-radius:50%;background:#394256}
+.actions{display:flex;gap:7px;margin:13px 0 0}
+.act{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 5px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt-2);font-size:11.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;transition:.15s;white-space:nowrap}
+.act:hover{border-color:#2f384c}
+.act .ico{font-size:12.5px;line-height:1}
+.act b{font-weight:900;color:inherit}
+.act[aria-pressed="true"]{color:var(--hot);border-color:rgba(255,47,99,.4);background:rgba(255,47,99,.09)}
+.hero{position:relative;display:grid;place-items:center;height:184px;margin:15px 0 18px;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -70px 90px rgba(0,0,0,.45)}
+.hero>span{font-size:60px;line-height:1;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6))}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,rgba(0,0,0,0) 1px 4px)}
+.stamp{position:absolute;left:12px;bottom:12px;font-style:normal;font-size:8.5px;font-weight:900;letter-spacing:.11em;color:rgba(255,255,255,.82);background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.18);padding:4px 7px;border-radius:5px;backdrop-filter:blur(4px)}
+.facts{margin:0 0 20px;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,194,71,.2);background:linear-gradient(180deg,rgba(255,194,71,.085),rgba(255,194,71,.015))}
+.facts h3{margin:0 0 9px;font-size:9.5px;letter-spacing:.15em;font-weight:900;color:var(--amber)}
+.facts dl{display:grid;grid-template-columns:50px minmax(0,1fr);gap:7px 10px;margin:0;font-size:11.5px;line-height:1.55}
+.facts dt{color:var(--dim);font-weight:700}
+.facts dd{margin:0;color:var(--txt-2);word-break:keep-all}
+.body p{margin:0 0 16px;font-size:16px;line-height:1.86;letter-spacing:-.25px;color:#d3dae6;word-break:keep-all;overflow-wrap:anywhere}
+.body p:first-child{color:#e9edf4;font-size:16.5px}
+.body p:last-child{margin-bottom:0}
+.ad{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:92px;margin:22px 0 18px;padding:20px 12px;border:1px dashed #333c52;border-radius:12px;text-align:center;background:repeating-linear-gradient(-45deg,#0d1017,#0d1017 9px,#0e1219 9px,#0e1219 18px)}
+.adlabel{position:absolute;top:-8px;left:12px;font-size:8px;font-weight:900;letter-spacing:.14em;color:#b9c4d8;background:#333c52;padding:2px 6px;border-radius:4px}
+.ad b{display:block;font-size:12px;font-weight:800;color:#aab5c9;letter-spacing:-.2px}
+.ad span{display:block;margin-top:4px;font-size:10px;color:#6b768c}
+.ad.ad-live{min-height:0;padding:0;border:0;background:none}
+.paywall{margin:18px 0 6px;padding:16px 2px 2px;text-align:center}
+.lockmark{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-size:10px;font-weight:900;letter-spacing:.12em;color:#8b93a6}
+.cta{position:relative;display:block;width:100%;padding:16px;border:0;border-radius:15px;overflow:hidden;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff2f63 0%,#ff5a3c 58%,#ffa03c 100%);box-shadow:0 12px 30px rgba(255,47,99,.3),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s ease}
+.cta:active{transform:scale(.985)}
+.cta-main{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.5px}
+.cta-sub{display:block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:-.1px;opacity:.92}
+.cta::after{content:"";position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:translateX(-170%) skewX(-14deg);animation:shine 3.8s ease-in-out infinite}
+@keyframes shine{0%,64%{transform:translateX(-170%) skewX(-14deg)}100%{transform:translateX(340%) skewX(-14deg)}}
+.cta.ghost{padding:13px;background:var(--card);color:var(--txt-2);border:1px solid var(--line);box-shadow:none;font-size:13px;font-weight:800}
+.cta.ghost::after{display:none}
+.locknote{margin:10px 0 0;font-size:10.5px;color:var(--dim);letter-spacing:-.1px}
+.ending{margin-top:2px}
+.ending.pop{animation:fadeUp .42s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.divider{display:flex;align-items:center;gap:12px;margin:28px 0 18px;font-size:9px;font-weight:900;letter-spacing:.22em;color:var(--hot)}
+#reveal-anchor{outline:none}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,47,99,0),rgba(255,47,99,.5),rgba(255,47,99,0))}
+.pull{margin:0 0 18px;padding:15px 16px 15px 17px;border-left:3px solid var(--hot);border-radius:0 12px 12px 0;background:linear-gradient(90deg,rgba(255,47,99,.11),rgba(255,47,99,.02));font-size:14.5px;line-height:1.75;font-weight:700;letter-spacing:-.3px;color:#fff;word-break:keep-all}
+.after{margin:22px 0;padding:15px;border-radius:14px;border:1px solid rgba(46,230,182,.2);background:linear-gradient(180deg,rgba(46,230,182,.08),rgba(46,230,182,.015))}
+.after h3{margin:0 0 7px;font-size:9px;letter-spacing:.15em;font-weight:900;color:var(--mint)}
+.after p{margin:0;font-size:13.5px;line-height:1.8;letter-spacing:-.2px;color:#cfd9e6;word-break:keep-all}
+.shop{margin:26px 0 4px}
+.shophead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.shophead h3{margin:0;font-size:13.5px;font-weight:900;letter-spacing:-.35px}
+.adchip{font-size:8px;font-weight:900;letter-spacing:.1em;color:#8b93a6;border:1px solid var(--line);padding:3px 6px;border-radius:4px}
+.pcard{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;padding:10px 11px;text-align:left;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line-soft);border-radius:12px;cursor:pointer;transition:.16s}
+.pcard+.pcard{margin-top:7px}
+.pcard:hover{border-color:#2f384c}
+.thumb{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:#191f2b;border:1px solid var(--line)}
+.ptxt{min-width:0}
+.ptxt b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px;color:var(--txt)}
+.ptxt span{display:block;margin-top:2px;font-size:10px;line-height:1.4;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{font-size:10px;font-weight:900;color:var(--hot);background:rgba(255,47,99,.08);border:1px solid rgba(255,47,99,.25);padding:6px 8px;border-radius:8px;white-space:nowrap}
+.disclosure{margin:10px 0 0;font-size:9px;line-height:1.65;color:#5f6879;word-break:keep-all}
+.sources{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line-soft)}
+.sources h3{margin:0 0 4px;font-size:9px;letter-spacing:.15em;font-weight:900;color:var(--dim)}
+.sources a{display:block;padding:7px 0;font-size:11px;line-height:1.55;color:var(--sub);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.045);word-break:break-word}
+.sources a:last-child{border-bottom:0}
+.sources a:hover{color:var(--txt)}
+.next{display:block;margin:22px 0 0;padding:15px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(140deg,#171d29,#10141d);text-decoration:none;transition:.18s}
+.next:hover{border-color:#313b50}
+.next small{display:block;font-size:8px;font-weight:900;letter-spacing:.14em;color:var(--hot)}
+.next b{display:block;margin-top:7px;font-size:13.5px;line-height:1.45;font-weight:800;letter-spacing:-.4px;word-break:keep-all}
+.next span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:10.5px;line-height:1.5;color:var(--dim);word-break:keep-all}
+.endact{margin:14px 0 2px}
+
+/* ---------- about ---------- */
+.about h1{font-size:23px;line-height:1.4}
+.lead{margin:6px 0 18px;font-size:14.5px;line-height:1.8;color:var(--txt-2);letter-spacing:-.25px;word-break:keep-all}
+.rule{margin-bottom:8px;padding:14px;border-radius:12px;border:1px solid var(--line-soft);background:var(--card)}
+.rule b{display:block;margin-bottom:4px;font-size:12.5px;color:var(--txt);letter-spacing:-.2px}
+.rule span{display:block;font-size:11.5px;line-height:1.68;color:var(--sub);letter-spacing:-.15px;word-break:keep-all}
+.about .body p{font-size:14px;line-height:1.8}
+.tiny{margin:16px 0 0;font-size:9px;line-height:1.7;color:#4f5868;word-break:keep-all}
+
+/* ---------- footer ---------- */
+.sitefoot{margin-top:16px;padding:24px 16px 26px;text-align:center;border-top:1px solid var(--line-soft)}
+.sitefoot b{font-size:11.5px;letter-spacing:-.2px}
+.sitefoot p{margin:6px 0 0;font-size:9.5px;line-height:1.65;color:#5a6375;word-break:keep-all}
+.sitefoot .fine{color:#474f60}
+.flinks{display:flex;justify-content:center;gap:7px;margin-top:10px;font-size:9.5px;color:#474f60}
+.flinks a{color:#7a8496;text-decoration:none}
+.flinks a:hover{color:var(--txt)}
+
+/* ---------- bottom nav ---------- */
+.bottomnav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:7px 8px calc(7px + var(--safe-b));background:rgba(9,11,16,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line-soft)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;border-radius:10px;font-size:9.5px;font-weight:800;letter-spacing:-.1px;color:var(--dim);text-decoration:none;transition:color .15s}
+.tab svg{width:19px;height:19px}
+.tab.on{color:var(--txt)}
+.tab.on svg{color:var(--hot)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:92px;z-index:70;max-width:86%;padding:11px 15px;border-radius:12px;background:#fff;color:#0a0c12;font-size:12px;font-weight:800;line-height:1.45;text-align:center;letter-spacing:-.2px;box-shadow:0 12px 34px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:520px){
+  .phone{border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);background:rgba(8,9,14,.55);box-shadow:0 0 90px rgba(0,0,0,.55)}
+}
+@media (max-width:359px){
+  .card{grid-template-columns:82px minmax(0,1fr);gap:11px}
+  .cover{width:82px;min-height:82px}
+  .reader h1{font-size:21.5px}
+  .body p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body data-view="feed">
+<div class="scrollbar" id="scrollbar" aria-hidden="true"><i></i></div>
+
+<div class="phone">
+  <div class="headwrap">
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="도파민 아카이브 홈">
+        <span class="logo" aria-hidden="true">🔥</span>
+        <span class="brandtext"><b>도파민 아카이브</b><small>실화만 올리는 심야 사건 수집소</small></span>
+      </a>
+      <span class="live"><i aria-hidden="true"></i>LIVE</span>
+    </header>
+    <nav class="chips" id="chips" aria-label="카테고리 필터"></nav>
+  </div>
+
+  <main id="app">
+    <noscript><div class="feed"><div class="empty">이 페이지는 자바스크립트가 필요합니다.<br>브라우저 설정에서 자바스크립트를 켜 주세요.</div></div></noscript>
+  </main>
+
+  <footer class="sitefoot">
+    <b>도파민 아카이브</b>
+    <p>공개된 보도·판결·공식 기록을 바탕으로 새로 쓴 실화 아카이브입니다.<br>모든 글의 결말은 광고 시청 없이 열립니다.</p>
+    <p class="fine">v0.1 프로토타입 · 배너·쿠팡 파트너스 영역은 디자인 샘플입니다.</p>
+    <div class="flinks"><a href="#/about">이용안내</a><span>·</span><a href="#/about">광고·제휴 고지</a><span>·</span><a href="#/about">저작권</a></div>
+  </footer>
+</div>
+
+<nav class="bottomnav" aria-label="주요 메뉴">
+  <a class="tab on" href="#/" data-tab="feed">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6 12 3.4l8.5 7.2"/><path d="M5.6 9.4V20.6h12.8V9.4"/><path d="M9.8 20.6v-5.4h4.4v5.4"/></svg>
+    <span>피드</span>
+  </a>
+  <a class="tab" href="#/saved" data-tab="saved">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg>
+    <span>저장</span>
+  </a>
+  <a class="tab" href="#/about" data-tab="about">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.4"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg>
+    <span>안내</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 도파민 아카이브 — 수록 글 데이터 (5편, 전부 공개 보도·판결·공식 기록으로 확인) */
+var POSTS = [
+{
+  id: 'arup',
+  cat: 'crime',
+  emoji: '🎥',
+  c1: '#2b0a1c',
+  c2: '#7c1039',
+  year: '2024',
+  title: '화상회의 화면 속 얼굴이 전부 가짜였다 — 330억 원이 사라진 일주일',
+  hook: '런던 본사의 CFO가 화면에 나와 비밀 거래를 지시했다. 목소리도 얼굴도 완벽했다. 문제는 그 자리에 진짜 사람이 한 명뿐이었다는 것.',
+  views: 18420,
+  comments: 42,
+  likes: 318,
+  time: '3시간 전',
+  read: '6분',
+  facts: [
+    ['언제', '2024년 1월'],
+    ['어디', '홍콩 · 영국계 엔지니어링 기업 아럽(Arup) 홍콩 지사'],
+    ['피해', '2억 홍콩달러 (약 330억 원 · 2,560만 달러)'],
+    ['현재', '범인 미검거 · 수사 진행 중']
+  ],
+  intro: [
+    '2024년 1월 중순, 홍콩 지사 재무팀에 한 통의 메일이 도착했다. 발신자는 런던 본사의 최고재무책임자(CFO). 내용은 짧았다. 외부에 알려선 안 되는 ‘극비 거래’가 있으니 지시에 따라 자금을 옮겨 달라는 것.',
+    '직원은 처음부터 의심했다. 요즘 흔한 피싱 메일이라고 생각했다. 그래서 답장 대신 확인을 요구했다. 며칠 뒤 초대장이 왔다. “화상회의로 직접 설명하겠습니다.”',
+    '회의에 접속하자 화면에 얼굴들이 떴다. CFO, 그리고 회사에서 분명히 본 적 있는 얼굴들. 전부 실제로 그 회사에서 일하는 사람들이었다. 목소리도, 표정도, 말투도 평소와 같았다. 그는 자기소개를 했다. 사람들은 고개를 끄덕였다.',
+    '회의에서는 지금 바로 처리하라고 했다. 회의가 끝난 뒤에도 지시는 계속됐다. 이번엔 메신저로 왔다.',
+    '그는 지시대로 돈을 보냈다. 한 번이 아니었다. 15번에 걸쳐, 홍콩의 은행 계좌 5곳으로. 합계 2억 홍콩달러. 우리 돈으로 약 330억 원이었다.',
+    '일주일 뒤, 그는 런던 본사에 전화를 걸었다. 그 거래가 제대로 처리되고 있는지 확인하려고. 본사에는, 그런 지시를 내린 사람이 없었다.'
+  ],
+  pull: '회의 화면에 뜬 얼굴 중 진짜는 한 명뿐이었다. 그리고 그 한 명은, 아무도 자기와 대화하지 않았다는 사실을 끝까지 눈치채지 못했다.',
+  closing: [
+    '화면에 있던 사람은 전부 가짜였다. 홍콩 경찰이 밝힌 이 사건의 정체는 ‘딥페이크 다자간 화상회의’였다. 공개된 인터뷰와 뉴스 영상, 음성 샘플을 AI로 합성해 참석자들을 만들어 낸 것이다. 진짜 사람은 피해자 혼자였고, 나머지는 전부 이미지였다.',
+    '경찰은 이 사건을 두고 “홍콩에서 이런 수법은 처음”이라고 했다. 사기꾼들의 방식은 오히려 절제돼 있었다. 회의에서 그에게 시킨 건 자기소개 하나뿐이었다. 질문도, 대화도 최소로 줄였다. 많이 주고받을수록 티가 나기 때문이다.',
+    '더 오싹한 건 나중에 나온 정부 답변서다. 홍콩 정부가 2024년 6월 입법회에 제출한 답변에서 경찰은, 이 화상회의가 실시간 대화가 아니라 미리 제작된 영상이었을 가능성도 염두에 두고 있다고 밝혔다. 얼굴을 맞대고 이야기해서 속은 게 아니라, 아무도 이야기하지 않았는데도 속았다는 뜻이다.',
+    '돈은 5개 계좌로 쪼개져 나갔다. 흔적을 지우기 위한 전형적인 세탁 동선이다. 지금까지 공개된 체포 소식은 없다.',
+    '2024년 5월, 피해 기업이 영국계 엔지니어링 회사 아럽(Arup)이라는 사실이 확인됐다. 직원 1만 8천 명이 일하는 회사다. 아럽은 “가짜 목소리와 이미지가 사용된 것이 맞다”고 인정하면서도 “재무 안정성과 영업, 내부 시스템에는 영향이 없었다”고 밝혔다. 330억 원이 사라졌는데, 회사가 남긴 말은 ‘업무상 사고’에 가까웠다.'
+  ],
+  after: '사건 뒤 홍콩 경찰이 내놓은 권고는 놀랄 만큼 단순하다. 영상통화에서 돈 이야기가 나오면 상대에게 고개를 돌려 보라고 하고, 반드시 다른 경로로 다시 전화해 확인하라는 것. 330억 원을 잃고 나서야 남은 방어책이 ‘고개 돌려 보기’라는 게, 이 사건의 진짜 결말이다.',
+  sources: [
+    ['SCMP — 아럽, 2억 홍콩달러 딥페이크 사기 피해 확인 (2024.5.17)', 'https://www.scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe'],
+    ['Financial Times — 아럽, 홍콩 화상회의 사기로 2,500만 달러 손실 (2024.5.16)', 'https://www.ft.com/content/b977e8d4-664c-4ae4-8a8e-eb93bdf785ea'],
+    ['CNN — 딥페이크 ‘CFO’와의 화상통화로 2,500만 달러 송금 (2024.2.4)', 'https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk']
+  ],
+  shop: [
+    ['📘', 'AI 사기 수법 도서', '딥페이크가 사람을 속이는 원리가 궁금할 때'],
+    ['🔑', 'USB 보안 키', '비밀번호만으로 부족한 계정을 지킬 때'],
+    ['🍫', '다크초콜릿 세트', '이 글 읽고 잠이 안 올 때']
+  ],
+  next: 'gardner'
+},
+{
+  id: 'gardner',
+  cat: 'mystery',
+  emoji: '🖼️',
+  c1: '#0d1a2b',
+  c2: '#1c3f6e',
+  year: '1990',
+  title: '경찰 제복을 입은 두 남자, 81분 만에 5억 달러를 들고 사라졌다',
+  hook: '1990년 3월 18일 새벽. 보스턴의 작은 미술관에 “신고 접수됐다”며 경찰이 찾아왔다. 경비원은 문을 열어 줬다. 그 순간 세계 미술사 최대 미제 사건이 시작됐다.',
+  views: 12760,
+  comments: 31,
+  likes: 271,
+  time: '6시간 전',
+  read: '7분',
+  facts: [
+    ['언제', '1990년 3월 18일 새벽 1시 24분'],
+    ['어디', '미국 보스턴 · 이사벨라 스튜어트 가드너 미술관'],
+    ['규모', '13점 · 현재가 5억 달러 이상'],
+    ['현재', '36년째 미해결 · 현상금 1,000만 달러']
+  ],
+  intro: [
+    '1990년 3월 18일 새벽 1시 24분. 미국 보스턴, 가드너 미술관의 인터폰이 울렸다. “경찰이다. 소동 신고를 받고 출동했다.”',
+    '당직 경비원 리처드 어배스는 규정을 어겼다. 정문이 아니라 직원 출입구로 두 사람을 들여보냈다. 제복을 입고 있었고, 무전기를 차고 있었다. 새벽에 경찰이 온다는 것도 이상했지만, 그는 문을 열었다.',
+    '두 남자는 경비원에게 보안 데스크에서 떨어지라고 했다. 그리고 두 번째 경비원까지 불러내 지하로 데려갔다. 두 사람의 손목과 발목을 묶었다. 총은 한 발도 쏘지 않았다. 경보는 울리지 않았다.',
+    '그들은 2층 네덜란드 룸으로 올라갔다. 렘브란트의 「갈릴리 바다의 폭풍」. 화가가 평생 그린 유일한 해양화다. 칼로 캔버스를 액자에서 잘라냈다. 베르메르의 「콘서트」도, 플링크의 풍경화도 같은 방식으로 벽에서 사라졌다.',
+    '1층 블루 룸에서는 마네의 「토르토니 씨」를 가져갔다. 액자는 벽에 그대로 남겨 두었다. 조각 갤러리에서는 드가의 작품 다섯 점과, 나폴레옹 군기 꼭대기에 달린 청동 독수리 장식 하나를 챙겼다.',
+    '새벽 2시 45분. 두 남자는 그림을 두 번에 나눠 차에 실었다. 경비원들은 아침 8시 15분에야 풀려났다. 미술관이 문을 열었을 때, 벽에는 그림 대신 액자만 걸려 있었다.'
+  ],
+  pull: '가장 값나가는 그림은 벽에 그대로 남아 있었다. 그들이 가져간 건 돈이 아니라, 누군가 미리 적어 준 목록이었다.',
+  closing: [
+    '13점. FBI의 1990년 추정액은 2억 달러였다. 10년 뒤 5억 달러로 올랐고, 미술계 일각에서는 6억 달러까지 본다. 단일 미술관 도난 사건으로는 사상 최대다. 미술관은 제보자에게 1,000만 달러를 내걸었다. 민간 기관이 건 현상금 중 역대 최대다. 36년째 아무도 받아 가지 않았다.',
+    '이상한 건 그들이 고른 그림이다. 같은 건물에 더 비싼 작품이 있었다. 그런데 그들은 값으로 따지면 거의 아무것도 아닌 중국 청동 제기와 독수리 장식까지 챙겼다. 수사관들은 곧 결론을 바꿨다. 이건 실력자가 아니라, 누가 미리 적어 준 목록을 들고 온 사람들의 일이라는 것이다.',
+    '2013년 FBI는 범인이 보스턴 지역 범죄 조직과 연루된 인물들이며 이미 사망했다고 발표했다. 사건을 20년 넘게 맡았던 수사관 제프리 켈리는 은퇴 뒤 이름까지 지목했다. 조지 라이스펠더와 레너드 디무지오. 둘 다 사건 이듬해인 1991년에 죽었다. 그리고 그는 당직 경비원 어배스가 내부에서 가담했을 것으로 본다. 동선 기록상 마네가 있던 블루 룸에는 그 경비원의 발자국만 찍혀 있었기 때문이다. 어배스는 2024년 세상을 떠날 때까지 결백을 주장했다.',
+    '미술관은 빈자리를 메우지 않았다. 이사벨라 스튜어트 가드너의 유언이 “소장품은 절대 옮기지 말 것”이었기 때문이다. 지금도 2층 네덜란드 룸에는 금빛 액자가 걸려 있다. 안은 텅 비어 있다.',
+    '공소시효는 오래전에 끝났다. 그런데도 FBI는 사건을 닫지 않았고, 미술관은 매일 그 액자를 지나간다.'
+  ],
+  after: '2026년 3월, 사건 36주년 자리에서 FBI 보스턴 지부는 다시 시민 제보를 요청했다. 그림은 지구 어디에 있을 수도 있다. 다락방, 벽 뒤, 혹은 누군가의 매트리스 아래. 켈리의 말은 이랬다. “언젠가 누군가 다락방을 뒤지다 이걸 발견할 거다. 희망은 늘 있다.”',
+  sources: [
+    ['가드너 미술관 공식 — 도난 사건 안내 및 수사 현황', 'https://www.gardnermuseum.org/about/theft'],
+    ['Boston Globe — 은퇴한 FBI 수사관이 밝힌 범인 추정 (2025.3.18)', 'https://www.bostonglobe.com/2025/03/18/metro/gardner-museum-heist-thieves-rembrandt-reward/'],
+    ['Wikipedia — Isabella Stewart Gardner Museum theft', 'https://en.wikipedia.org/wiki/Isabella_Stewart_Gardner_Museum_theft']
+  ],
+  shop: [
+    ['📘', '미술 도난 미스터리 도서', '빈 액자 이야기를 더 파고들고 싶을 때'],
+    ['🚪', '문열림 경보기', '이 글 읽고 현관문을 다시 확인하게 될 때'],
+    ['🍪', '버터 쿠키 세트', '추리하면서 밤에 먹기 좋은 것']
+  ],
+  next: 'monalisa'
+},
+{
+  id: 'monalisa',
+  cat: 'crime',
+  emoji: '🎨',
+  c1: '#1d1602',
+  c2: '#6b4a08',
+  year: '1911',
+  title: '세계에서 가장 유명한 그림은, 도둑에게 훔쳐진 뒤에 유명해졌다',
+  hook: '1911년 8월 21일 월요일, 루브르는 휴관이었다. 흰 작업복을 입은 남자가 벽에서 그림을 떼어 품에 넣고 걸어 나왔다. 26시간 동안 아무도 몰랐다.',
+  views: 15230,
+  comments: 28,
+  likes: 246,
+  time: '9시간 전',
+  read: '6분',
+  facts: [
+    ['언제', '1911년 8월 21일 (월요일 휴관일)'],
+    ['어디', '프랑스 파리 · 루브르 미술관'],
+    ['무엇이', '레오나르도 다 빈치 「모나리자」'],
+    ['결말', '28개월 만에 피렌체에서 회수']
+  ],
+  intro: [
+    '1911년 8월 21일은 월요일이었다. 루브르는 휴관이었다. 복도에는 사람이 없고, 그림만 벽에 걸려 있었다. 흰 작업복을 입은 남자들 사이에, 미술관에 유리 보호함을 설치하러 다니던 이탈리아인 노동자 빈첸초 페루자가 있었다.',
+    '그는 일요일 오후 미술관에 들어가 살롱 카레 옆 좁은 창고에서 하룻밤을 보냈다. 다음 날 아침, 작업복을 입고 갤러리로 나왔다. 벽에서 작은 그림 하나를 떼어 냈다. 액자와 유리함은 복도에 버렸다. 그림은 옷 안에 넣었다. 계단을 내려가 옆문으로 나갔다. 아무도 그를 막지 않았다.',
+    '당시 루브르는 세계에서 가장 큰 건물이었다. 방이 1,000개가 넘었고, 25만 점을 경비원 150명이 맡고 있었다. 조각상이 사라지고 그림이 훼손되는 일이 비일비재했다. 그날도 아무 일도 일어나지 않은 것처럼 보였다.',
+    '그림이 없다는 걸 알아챈 건 26시간 뒤였다. 화가가 그림을 복사하러 왔다가 빈 벽을 발견했다. 다음 날 프랑스 신문은 1면을 도난 사건으로 채웠다. 미술관은 일주일 동안 문을 닫았다.',
+    '경찰은 미술관 직원 전원을 조사했다. 11월, 페루자도 불려 갔다. 그는 “그날 지각한 건 전날 술을 많이 마셔서”라고 말했다. 경찰은 그 말을 받아 적고 돌려보냈다. 대신 시인 기욤 아폴리네르를 체포해 일주일 감금하고, 그의 친구 파블로 피카소를 심문했다. 둘 다 무죄였다.',
+    '그사이 그림은 파리 하숙집, 나무 트렁크 밑바닥에 누워 있었다. 2년 넘게.'
+  ],
+  pull: '‘나는 조국을 위해 이 그림을 되찾았습니다. 정당한 대가를 받고 돌려드리겠습니다.’ — 1913년 12월, 피렌체의 한 미술상에게 보낸 편지.',
+  closing: [
+    '1913년 12월, 그는 트렁크를 들고 피렌체행 기차에 올랐다. 미술상 알프레도 제리에게 편지를 보낸 뒤였다.',
+    '제리는 동업자와 함께 호텔로 갔다. 방에는 트렁크가 있었다. 뚜껑을 열자, 레오나르도가 그린 그 얼굴이 나왔다. 두 사람은 그림을 들고 나와 곧장 경찰에 알렸다. 페루자는 체포됐다.',
+    '그는 법정에서 애국자 연설을 했다. 나폴레옹이 이탈리아에서 약탈해 간 그림을 조국으로 돌려놓으려 했다는 것. 하지만 그는 제리에게 50만 리라를 요구했고, 나중에 공개된 편지에는 돈 이야기가 가득했다. 결정적으로 모나리자는 나폴레옹이 훔친 그림이 아니었다. 16세기에 프랑수아 1세가 정당하게 사들인 작품이었다. 그는 애국자도 대도둑도 아니었다. 그냥 기회를 본 사람이었다.',
+    '피렌체 법원은 그에게 1년 15일을 선고했다. 항소로 줄어 실제 복역은 7개월여였다. 이탈리아는 그림을 잠시 자국에 전시했다. 피렌체, 밀라노, 로마에 사람들이 몰렸다.',
+    '1914년 1월, 모나리자는 루브르로 돌아왔다. 다시 걸린 뒤 이틀 만에 10만 명이 몰렸다. 지금은 해마다 800만 명이 그 앞을 지나간다.',
+    '도난 전의 모나리자는 ‘레오나르도의 잘 알려진 작품 중 하나’였다. 도난 후의 모나리자는 ‘세계에서 가장 유명한 그림’이 됐다. 신문이 2년 내내 1면에 이 사건을 실었고, 사람들은 그제야 그 얼굴을 외웠다.'
+  ],
+  after: '지금 모나리자는 방탄유리 뒤에 있고, 관람은 몇 분 단위로 끊긴다. 세계에서 가장 유명한 그림이 그 자리에 서게 된 결정적 계기가, 어설픈 도둑 한 명의 하룻밤이었다는 건 조금 웃기고 조금 씁쓸하다.',
+  sources: [
+    ['BBC — 세계에서 가장 유명한 실종 그림 (2013.12.9)', 'https://www.bbc.com/news/magazine-25241576'],
+    ['Smithsonian Magazine — 모나리자는 어떻게 세계 최고의 그림이 되었나', 'https://www.smithsonianmag.com/arts-culture/stolen-how-the-mona-lisa-became-the-worlds-most-famous-painting-16406234/'],
+    ['The Art Newspaper — 1911년 모나리자 도난 사건 (2024.2.6)', 'https://www.theartnewspaper.com/2024/02/06/missing-mona-lisa-the-story-behind-the-1911-theft']
+  ],
+  shop: [
+    ['📘', '모나리자 도난 사건 도서', '사건 전말을 책으로 보고 싶을 때'],
+    ['🔐', '미니 귀금속 금고', '이 글 읽고 소장품을 다시 정리하게 될 때'],
+    ['☕', '드립백 커피', '밤에 한 편 더 읽을 힘']
+  ],
+  next: 'necklace'
+},
+{
+  id: 'necklace',
+  cat: 'scandal',
+  emoji: '💎',
+  c1: '#1b0f22',
+  c2: '#5b1e63',
+  year: '1785',
+  title: '목걸이 하나 때문에 프랑스 왕비가 ‘스캔들의 주인공’이 되었다',
+  hook: '2,800캐럿짜리 다이아몬드 목걸이. 왕비는 산 적이 없는데 값은 왕비 앞으로 청구됐다. 위조 편지, 창녀, 그리고 거울의 방에서 벌어진 체포극.',
+  views: 9840,
+  comments: 37,
+  likes: 194,
+  time: '어제',
+  read: '7분',
+  facts: [
+    ['언제', '1784~1786년'],
+    ['어디', '프랑스 베르사유 · 파리'],
+    ['물건', '다이아몬드 약 650개 · 2,800캐럿 · 160만 리브르'],
+    ['결말', '왕비는 무죄, 그러나 평판은 회복 불가']
+  ],
+  intro: [
+    '1784년, 베르사유. 마리 앙투아네트 왕비에게 미움을 산 남자가 있었다. 추기경 루이-르네 드 로앙. 오스트리아 대사 시절 왕비의 어머니 마리아 테레지아의 신임을 잃었고, 사치스러운 생활로 왕비에게도 찍혔다. 그는 어떻게든 왕비의 총애를 되찾고 싶었다.',
+    '그에게 접근한 여자가 있었다. 스스로 ‘라 모트 백작부인’이라 부르는 장 드 발루아. 앙리 2세의 후손을 자처하는 그럴듯한 혈통을 내세웠지만, 실체는 사기꾼이었다. 그녀는 속삭였다. “저는 왕비의 친구입니다. 제가 만남을 주선하겠습니다.”',
+    '1784년 8월 11일 밤. 베르사유 정원의 ‘왕비의 숲’. 어둠 속에서 한 여자가 나타나 말했다. “지난 일은 잊으세요. 앞으로 제가 지켜보겠습니다.” 로앙은 그 여자가 왕비라고 믿었다. 실제로는 라 모트가 고용한 창녀 니콜 르 게 돌리바였다. 왕비를 닮은 얼굴이 고용 이유였다.',
+    '그 뒤로 편지가 오갔다. 처음엔 딱딱했던 문장이 점점 다정해졌다. 로앙은 왕비가 자신을 사랑한다고 굳게 믿었다. 편지는 전부 라 모트와 그녀의 공범 레토 드 빌레트가 쓴 위조였다. 그 편지에는 ‘마리 앙투아네트 드 프랑스’라는 서명이 있었는데, 왕실 사람은 공식 문서에 성을 붙이지 않는다. 대사까지 지낸 추기경은 그걸 눈치채지 못했다.',
+    '때마침 파리 보석상 뵈메르와 바상주에게는 몇 년째 못 팔고 있는 목걸이가 있었다. 다이아몬드 약 650개, 2,800캐럿. 1782년 루이 16세에게 제안했지만 왕비가 거절한 물건이었다. 값은 160만 리브르. 왕국 재정이 흔들리던 시기에 왕비가 공개적으로 살 수 없는 액수였다.',
+    '편지가 왔다. “왕비가 그 목걸이를 원한다. 하지만 지금은 공개적으로 살 수 없다. 추기경이 비밀 중개인이 되어 달라.” 로앙은 4회 분할로 계약하고, 1785년 2월 목걸이를 받아 라 모트의 집으로 가져갔다. 그곳에서 ‘왕비의 시종’이라는 남자가 목걸이를 받아 갔다.'
+  ],
+  pull: '그는 왕비가 목걸이를 차고 나타나길 기다렸다. 봄이 지나고 여름이 왔다. 목걸이는 보이지 않았다.',
+  closing: [
+    '1785년 8월 15일, 성모 승천 대축일 아침. 거울의 방에서 국왕의 부름을 받은 로앙은 궁정 귀족들이 지켜보는 가운데 체포되어 바스티유로 끌려갔다. 그는 국왕에게 위조 편지를 내밀었다. 사건은 그날로 궁정 밖으로 터졌다.',
+    '목걸이는 왕비에게 가지 않았다. 라 모트의 남편 니콜라가 보석을 낱개로 부숴 런던으로 가져갔고, 파리와 런던의 암시장에서 하나씩 팔렸다. 왕비는 그 목걸이를 본 적조차 없었다.',
+    '1786년 5월, 파리 고등법원의 판결은 프랑스를 뒤집었다. 추기경 로앙 — 무죄. 창녀 니콜 — 무죄. 연금술사로 유명한 카글리오스트로 — 무죄. 라 모트 백작부인 — 유죄. 채찍형, 양어깨에 ‘V’(도둑, voleuse) 낙인, 살페트리에르 감옥 종신형이었다.',
+    '그런데 진짜 판결은 법정 밖에서 나왔다. 로앙이 무죄라는 건, ‘왕비가 추기경을 함정에 빠뜨렸다’는 소문에 힘을 실어 줬다. 왕비는 결백했지만 사람들은 믿지 않았다. 유죄 판결을 받은 사람은 라 모트였는데, 여론이 단죄한 사람은 왕비였다.',
+    '이듬해 라 모트는 소년으로 변장해 감옥을 탈출했고, 런던으로 건너가 1789년 회고록을 출간해 다시 왕비를 모욕했다. 그해 7월, 바스티유가 무너졌다.',
+    '사건 4년 뒤 프랑스 혁명. 역사가들은 이 목걸이 사건을 ‘군주제의 신용을 무너뜨린 첫 번째 균열’로 꼽는다. 왕비의 평판은 회복되지 않았고, 그녀는 1793년 단두대에 올랐다.'
+  ],
+  after: '목걸이는 한 점도 온전히 돌아오지 않았다. 로앙은 무죄 판결을 받고도 왕의 미움을 사 수도원으로 추방됐다. 라 모트는 런던에서 빚에 쫓기다 1791년에 죽었다. 그리고 왕비는 — 자기가 산 적도 없는 목걸이 값으로, 한 시대의 미움을 뒤집어썼다.',
+  sources: [
+    ['베르사유 궁전 공식 — 다이아몬드 목걸이 사건 (1784~1785)', 'https://en.chateauversailles.fr/discover/history/key-dates/affair-diamond-necklace-1784-1785'],
+    ['Britannica — Affair of the Diamond Necklace', 'https://kids.britannica.com/scholars/article/Affair-of-the-Diamond-Necklace/30269'],
+    ['Wikipedia — Affair of the Diamond Necklace', 'https://en.wikipedia.org/wiki/Affair_of_the_Diamond_Necklace']
+  ],
+  shop: [
+    ['📘', '마리 앙투아네트 전기', '그녀가 실제로 어떤 사람이었는지 궁금할 때'],
+    ['🔐', '귀금속 미니 금고', '비싼 물건은 눈에 안 띄게 두는 편'],
+    ['🍬', '트러플 초콜릿', '왕비의 목걸이 대신 3천 원짜리 달콤함']
+  ],
+  next: 'cooper'
+},
+{
+  id: 'cooper',
+  cat: 'mystery',
+  emoji: '🪂',
+  c1: '#07111c',
+  c2: '#17455c',
+  year: '1971',
+  title: '비 오는 밤, 여객기 뒷문을 열고 뛰어내린 남자 — 55년째 이름이 없다',
+  hook: '1971년 11월 24일. 한 남자가 18달러 52센트짜리 비행기 표를 끊고 20달러권 1만 장과 낙하산 네 개를 요구했다. 그리고 밤하늘로 사라졌다.',
+  views: 21050,
+  comments: 56,
+  likes: 402,
+  time: '2일 전',
+  read: '6분',
+  facts: [
+    ['언제', '1971년 11월 24일'],
+    ['어디', '미국 오리건주 포틀랜드 → 워싱턴주 상공'],
+    ['요구', '현금 20만 달러(20달러권 1만 장) + 낙하산 4개'],
+    ['현재', '55년째 신원 미상 · FBI 2016년 잠정 종결']
+  ],
+  intro: [
+    '1971년 11월 24일 오후, 미국 포틀랜드 공항. 한 남자가 현금 18달러 52센트로 시애틀행 편도 티켓을 샀다. 이름은 ‘댄 쿠퍼’. 신분증은 요구하지 않았다. 그때는 그게 정상이었다.',
+    '그는 노스웨스트 오리엔트 305편에 올라 버번 위스키와 소다를 주문하고 담배를 피웠다. 40대 중반, 정장 차림, 키 180cm 안팎. 승무원들은 그를 평범한 비즈니스맨으로 기억했다.',
+    '이륙한 지 얼마 안 돼, 그는 뒤쪽 점프시트에 앉은 승무원 플로렌스 섀프너에게 쪽지를 건넸다. 그녀는 연애 편지인 줄 알고 가방에 넣었다. 그가 몸을 숙이고 속삭였다. “아가씨, 그거 읽어 보세요. 내게 폭탄이 있어요.”',
+    '쪽지에는 이렇게 적혀 있었다. ‘나는 가방에 폭탄을 가지고 있다. 옆에 앉아 달라.’ 가방을 열자 배터리와 전선, 빨간 원통 여덟 개가 보였다. 그는 요구를 말했다. 현금 20만 달러, 20달러권으로. 낙하산 네 개.',
+    '시애틀에 내린 비행기는 승객 전원을 내려보냈다. 돈과 낙하산을 싣고, 승무원 몇 명만 태운 채 다시 이륙했다. 목적지는 멕시코시티, 경유지는 네바다주 리노.',
+    '이륙 직후, 그는 뒷문을 열었다. 계단이 펼쳐졌다. 밤이었고 비가 내렸다. 기온은 영하권이었다. 그는 20만 달러가 든 가방과 낙하산을 메고, 어둠 속으로 뛰어내렸다.'
+  ],
+  pull: '시애틀과 리노 사이, 워싱턴주 남서부의 깊은 숲 위였다. 레이더에는 아무것도 찍히지 않았다. 조종실에 남은 건, 그가 문을 닫았다는 신호뿐이었다.',
+  closing: [
+    'FBI는 즉시 수색에 나섰다. 군대까지 동원됐다. 하지만 20만 달러어치 종이 뭉치와 낙하산 하나, 사람 하나가 숲에서 사라졌다. 시신도, 낙하산도, 돈도 나오지 않았다.',
+    '1980년, 컬럼비아강 기슭 밴쿠버 근처에서 돈이 나왔다. 20달러권 약 5,800달러어치. FBI가 미리 찍어 둔 일련번호와 정확히 일치했다. 나머지 19만 4천 달러는 지금도 어디에도 없다.',
+    '단서는 이상하게도 흔했다. 그는 쪽지를 남겼고, 담배꽁초를 남겼고, 돈 가방을 그대로 들고 뛰었다. 게다가 그가 받은 예비 낙하산 하나는 훈련용 — 실제로 펼쳐지지 않는 — 가짜였다. FBI는 그가 낙하산을 잘 모르는 사람이라고 봤다. 그런 사람이 밤에, 빗속에서 뛰어내렸다.',
+    '45년 동안 FBI는 800명 넘는 용의자를 조사했다. 2016년 7월, FBI는 수사를 잠정 종결했다. 66권짜리 수사 기록은 국가기록으로 남아 지금은 누구나 열람할 수 있다.',
+    '이 사건은 상업 항공 역사상 유일하게 해결되지 않은 항공기 납치 사건이다. 이름도, 얼굴도, 시신도 없다. 언론의 오타 때문에 ‘D.B. 쿠퍼’로 굳었을 뿐, 그가 스스로 말한 이름은 ‘댄 쿠퍼’였다.'
+  ],
+  after: '지금도 해마다 누군가 용의자를 찾아 나선다. 형제가 쿠퍼라거나, 삼촌이 쿠퍼라거나. 어느 주장도 FBI의 기록을 바꾸지 못했다. 그가 살아 있다면 90대다.',
+  sources: [
+    ['미국 국립문서기록관리청 — D.B. 쿠퍼 사건 파일', 'https://www.archives.gov/seattle/highlights/d-b-cooper'],
+    ['Wikipedia — D. B. Cooper', 'https://en.wikipedia.org/wiki/D._B._Cooper'],
+    ['NBC News — FBI, D.B. 쿠퍼 사건 수사 종결 (2016.7.12)', 'https://www.nbcnews.com/news/us-news/fbi-ends-active-search-vanished-1970s-skyjacker-d-b-cooper-n608061']
+  ],
+  shop: [
+    ['📘', '항공 미스터리 도서', '납치 사건의 기록을 더 읽고 싶을 때'],
+    ['🔦', '충전식 헤드랜턴', '밤길·정전 대비, 이 글의 밤 분위기'],
+    ['🥜', '믹스너트 세트', '한 편 더 읽을 때 옆에 두기 좋은 것']
+  ],
+  next: 'arup'
+}
+];
+
+/* 도파민 아카이브 — 화면 렌더링 · 상태 · 라우팅 */
+(function () {
+  'use strict';
+
+  var CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'crime', label: '실화·사건' },
+    { id: 'scandal', label: '치정·스캔들' },
+    { id: 'mystery', label: '미스터리' }
+  ];
+  var CAT_LABEL = { crime: '실화·사건', scandal: '치정·스캔들', mystery: '미스터리' };
+  var CAT_COLOR = { crime: '#ff2f63', scandal: '#ffc247', mystery: '#9b8cff' };
+
+  var appEl = document.getElementById('app');
+  var chipsEl = document.getElementById('chips');
+  var toastEl = document.getElementById('toast');
+  var scrollEl = document.getElementById('scrollbar');
+  var toastTimer = null;
+  var state = { cat: 'all' };
+
+  /* 광고 코드: 카카오 애드핏 등에서 발급받은 배너 HTML을 아래 따옴표 안에 넣으면
+     모든 글의 배너 자리가 그 코드로 바뀝니다. 비워 두면 샘플 자리로 보입니다. */
+  var AD_SLOT_HTML = '';
+
+  /* ---------- 저장소 ---------- */
+  function readLS(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.length) return fallback;
+      return parsed;
+    } catch (e) { return fallback; }
+  }
+  function writeLS(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  var savedIds = readLS('dopa.saved.v1', []);
+  var likedIds = readLS('dopa.liked.v1', []);
+
+  /* ---------- 도구 ---------- */
+  function closest(node, sel) {
+    while (node && node !== document) {
+      if (node.nodeType === 1 && node.matches && node.matches(sel)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function postById(id) {
+    for (var i = 0; i < POSTS.length; i++) if (POSTS[i].id === id) return POSTS[i];
+    return null;
+  }
+  function inList(list, id) { return list.indexOf(id) !== -1; }
+  function fmtNum(n) {
+    if (n >= 10000) {
+      var man = Math.round(n / 1000) / 10;
+      return String(man).replace(/\.0$/, '') + '만';
+    }
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function todayLabel() {
+    var d = new Date();
+    var w = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][d.getDay()];
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return m + '.' + (day < 10 ? '0' + day : day) + ' ' + w;
+  }
+  function coverStyle(p) {
+    return 'background:radial-gradient(120% 105% at 24% 12%,rgba(255,255,255,.22),rgba(255,255,255,0) 56%),linear-gradient(150deg,' + p.c1 + ',' + p.c2 + ');';
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2000);
+  }
+
+  /* ---------- 카테고리 칩 ---------- */
+  function renderChips() {
+    var html = '';
+    for (var i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      var on = state.cat === c.id;
+      var n = 0;
+      for (var j = 0; j < POSTS.length; j++) if (c.id === 'all' || POSTS[j].cat === c.id) n++;
+      html += '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + c.label + ' <b>' + n + '</b></button>';
+    }
+    chipsEl.innerHTML = html;
+  }
+
+  /* ---------- 카드 ---------- */
+  function cardHTML(p, i, hotId) {
+    var rank = i + 1 < 10 ? '0' + (i + 1) : String(i + 1);
+    var tagColor = CAT_COLOR[p.cat];
+    return '<article class="card" role="button" tabindex="0" data-open="' + p.id + '" aria-label="' + p.title + '">'
+      + '<div class="cover" style="' + coverStyle(p) + '"><span aria-hidden="true">' + p.emoji + '</span><em>' + rank + '</em></div>'
+      + '<div class="cinfo">'
+      + '<div class="crow"><span class="ctag" style="color:' + tagColor + ';border-color:' + tagColor + '40;background:' + tagColor + '14">' + CAT_LABEL[p.cat] + '</span>'
+      + (p.id === hotId ? '<span class="hot">HOT</span>' : '')
+      + '<span class="ctime">' + p.time + '</span></div>'
+      + '<h3 class="clamp2">' + p.title + '</h3>'
+      + '<p class="chook clamp2">' + p.hook + '</p>'
+      + '<div class="cmeta"><span>조회 ' + fmtNum(p.views) + '</span><i></i><span>댓글 ' + p.comments + '</span><i></i><span>공감 ' + p.likes + '</span><i></i><span>' + p.read + '</span></div>'
+      + '</div></article>';
+  }
+
+  /* ---------- 피드 ---------- */
+  function renderFeed() {
+    var list = [];
+    for (var i = 0; i < POSTS.length; i++) {
+      if (state.cat === 'all' || POSTS[i].cat === state.cat) list.push(POSTS[i]);
+    }
+    var title = state.cat === 'all' ? '오늘의 사건' : CAT_LABEL[state.cat];
+    var hotId = '';
+    var topViews = 0;
+    for (var t = 0; t < POSTS.length; t++) {
+      if (POSTS[t].views > topViews) { topViews = POSTS[t].views; hotId = POSTS[t].id; }
+    }
+    var h = '<section class="feed">';
+    h += '<div class="feedhead"><div><h2>' + title + ' <span>(' + list.length + ')</span></h2>'
+      + '<p>공개 보도·판결·공식 기록으로 확인한 실화만 올립니다.</p></div>'
+      + '<span class="today">' + todayLabel() + '</span></div>';
+    if (!list.length) {
+      h += '<div class="empty">아직 이 카테고리에 글이 없어요.<br>위의 <b>전체</b> 칩을 눌러 보세요.</div>';
+    } else {
+      for (var k = 0; k < list.length; k++) h += cardHTML(list[k], k, hotId);
+    }
+    h += '<div class="feedfoot"><b>매일 밤 11시, 한 편씩 올라옵니다.</b><span>제보와 문의는 아래 안내 탭에서</span></div>';
+    h += '</section>';
+    appEl.innerHTML = h;
+  }
+
+  /* ---------- 저장한 글 ---------- */
+  function renderSaved() {
+    var list = [];
+    for (var i = 0; i < POSTS.length; i++) if (inList(savedIds, POSTS[i].id)) list.push(POSTS[i]);
+    var h = '<section class="feed">';
+    h += '<div class="feedhead"><div><h2>저장한 사건 <span>(' + list.length + ')</span></h2>'
+      + '<p>이 기기에 저장됩니다. 나중에 다시 읽어 보세요.</p></div></div>';
+    if (!list.length) {
+      h += '<div class="empty">저장한 글이 없어요.<br>글을 열고 <b>☆ 저장</b>을 누르면 여기에 모입니다.</div>';
+    } else {
+      for (var s = 0; s < list.length; s++) h += cardHTML(list[s], s, '');
+    }
+    h += '</section>';
+    appEl.innerHTML = h;
+  }
+
+  /* ---------- 글 조각 ---------- */
+  function factsHTML(p) {
+    var rows = '';
+    for (var i = 0; i < p.facts.length; i++) {
+      rows += '<dt>' + p.facts[i][0] + '</dt><dd>' + p.facts[i][1] + '</dd>';
+    }
+    return '<div class="facts"><h3>팩트체크</h3><dl>' + rows + '</dl></div>';
+  }
+  /* 광고 자리: 카카오 애드핏 발급 후 <ins class="kakao_ad_area">...</ins> 스크립트를
+     아래 .ad 요소 안에 그대로 넣으면 됩니다. 지금은 디자인 샘플입니다. */
+  function adSlot(label) {
+    if (AD_SLOT_HTML) {
+      return '<div class="ad ad-live" role="complementary" aria-label="광고">' + AD_SLOT_HTML + '</div>';
+    }
+    return '<div class="ad" role="complementary" aria-label="광고 영역">'
+      + '<span class="adlabel">AD</span>'
+      + '<b>' + label + '</b>'
+      + '<span>광고 스크립트를 붙여넣는 자리입니다 (샘플)</span>'
+      + '</div>';
+  }
+  function shopHTML(p) {
+    var rows = '';
+    for (var i = 0; i < p.shop.length; i++) {
+      var it = p.shop[i];
+      var url = it[3];
+      var tag = url ? 'a' : 'button';
+      var more = url
+        ? 'href="' + url + '" target="_blank" rel="sponsored noopener noreferrer"'
+        : 'type="button" data-shop="' + p.id + '"';
+      rows += '<' + tag + ' class="pcard" ' + more + '>'
+        + '<span class="thumb" aria-hidden="true">' + it[0] + '</span>'
+        + '<span class="ptxt"><b>' + it[1] + '</b><span>' + it[2] + '</span></span>'
+        + '<span class="go">보기 →</span></' + tag + '>';
+    }
+    return '<div class="shop"><div class="shophead"><h3>이 사건에 어울리는 것</h3><span class="adchip">AD · 샘플</span></div>'
+      + rows + '</div>';
+  }
+  function sourcesHTML(p) {
+    var rows = '';
+    for (var i = 0; i < p.sources.length; i++) {
+      rows += '<a href="' + p.sources[i][1] + '" target="_blank" rel="noopener noreferrer">' + p.sources[i][0] + '</a>';
+    }
+    return '<div class="sources"><h3>출처 · 근거</h3>' + rows + '</div>';
+  }
+  function nextHTML(n) {
+    return '<a class="next" href="#/p/' + n.id + '">'
+      + '<small>NEXT · ' + CAT_LABEL[n.cat] + '</small>'
+      + '<b>' + n.title + '</b>'
+      + '<span>' + n.hook + '</span></a>';
+  }
+
+  /* ---------- 글 상세 ---------- */
+  function renderPost(p) {
+    if (!p) { location.hash = '#/'; return; }
+    var idx = POSTS.indexOf(p);
+    var next = postById(p.next) || POSTS[(idx + 1) % POSTS.length];
+    var liked = inList(likedIds, p.id);
+    var saved = inList(savedIds, p.id);
+    var tagColor = CAT_COLOR[p.cat];
+
+    var h = '<article class="reader">';
+    h += '<div class="rtop"><button class="back" type="button" data-back><span aria-hidden="true">←</span> 목록으로</button>'
+      + '<span class="rtag" style="color:' + tagColor + ';border-color:' + tagColor + '40;background:' + tagColor + '12">' + CAT_LABEL[p.cat] + '</span></div>';
+    h += '<h1>' + p.title + '</h1>';
+    h += '<div class="meta"><b>도파민 아카이브</b><i></i><span>' + p.time + '</span><i></i><span>조회 ' + fmtNum(p.views) + '</span><i></i><span>읽는 데 ' + p.read + '</span></div>';
+    h += '<div class="actions">'
+      + '<button class="act" type="button" data-like="' + p.id + '" aria-pressed="' + (liked ? 'true' : 'false') + '"><span class="ico" aria-hidden="true">' + (liked ? '♥' : '♡') + '</span>공감 <b class="n">' + (p.likes + (liked ? 1 : 0)) + '</b></button>'
+      + '<button class="act" type="button" data-save="' + p.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><span class="ico" aria-hidden="true">' + (saved ? '★' : '☆') + '</span><span class="lab">' + (saved ? '저장됨' : '저장') + '</span></button>'
+      + '<button class="act" type="button" data-share="' + p.id + '"><span class="ico" aria-hidden="true">↗</span>공유</button>'
+      + '</div>';
+    h += '<div class="hero" style="' + coverStyle(p) + '"><span aria-hidden="true">' + p.emoji + '</span><em class="stamp">FACT-CHECKED · ' + p.year + '</em></div>';
+    h += factsHTML(p);
+    h += '<div class="body">' + p.intro.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>';
+    h += adSlot('카카오 애드핏 · 320 × 100');
+    h += '<div class="paywall" id="paywall">'
+      + '<div class="lockmark"><span aria-hidden="true">🔒</span> 여기서부터 결말</div>'
+      + '<button class="cta" type="button" data-reveal="' + p.id + '">'
+      + '<span class="cta-main">반전·결말 계속 보기 <span aria-hidden="true">↓</span></span>'
+      + '<span class="cta-sub">결말까지 3분 · 광고 시청 없이 바로 열립니다</span></button>'
+      + '<p class="locknote">여기서 멈추면 이 사건의 절반만 아는 겁니다.</p>'
+      + '</div>';
+    h += '<div class="ending" id="ending" hidden>'
+      + '<div class="divider" id="reveal-anchor" tabindex="-1"><span>결말 공개</span></div>'
+      + '<blockquote class="pull">' + p.pull + '</blockquote>'
+      + '<div class="body">' + p.closing.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>'
+      + '<div class="after"><h3>그 후</h3><p>' + p.after + '</p></div>'
+      + shopHTML(p)
+      + '<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
+      + sourcesHTML(p)
+      + nextHTML(next)
+      + '<div class="endact"><button class="cta ghost" type="button" data-back>다른 사건 보러 가기</button></div>'
+      + '</div>';
+    h += '</article>';
+    appEl.innerHTML = h;
+  }
+
+  /* ---------- 안내 ---------- */
+  function renderAbout() {
+    var h = '<article class="reader about">';
+    h += '<div class="rtop"><span class="rtag">안내</span></div>';
+    h += '<h1>도파민 아카이브는<br>이렇게 만들어집니다</h1>';
+    h += '<p class="lead">세상에는 설명이 안 되는 실화가 생각보다 많습니다. 이곳은 그중에서도 밤에 생각나는 것들만 모아 두는 곳입니다.</p>';
+    h += '<div class="rule"><b>1. 실화만 올립니다</b><span>공개된 보도, 판결 기록, 공식 문서로 확인된 사건만 다룹니다. 출처는 글마다 하단에 붙입니다. 확인되지 않은 카더라는 쓰지 않습니다.</span></div>';
+    h += '<div class="rule"><b>2. 결말은 광고 없이 엽니다</b><span>도입부와 결말을 나눠 두는 건 읽는 재미 때문입니다. ‘결말 보기’를 누르는 데 광고 시청을 요구하지 않습니다.</span></div>';
+    h += '<div class="rule"><b>3. 자극은 제목까지, 사실은 그대로</b><span>제목은 세게 뽑지만 본문의 날짜·금액·이름은 원자료와 다르게 쓰지 않습니다. 틀린 부분은 제보를 받아 고칩니다.</span></div>';
+    h += '<div class="body" style="margin-top:18px">'
+      + '<p><strong style="color:#fff">광고와 제휴</strong><br>본문 중간의 배너는 카카오 애드핏 광고가 들어가는 자리입니다. 결말 아래의 상품 카드는 쿠팡 파트너스 제휴 링크로, 구매가 이루어지면 일정액의 수수료를 받습니다. 어떤 글에서도 결말을 보기 위해 광고를 볼 필요는 없습니다.</p>'
+      + '<p><strong style="color:#fff">저작권</strong><br>모든 글은 공개된 보도와 기록을 참고해 새로 쓴 것입니다. 원문을 그대로 옮기지 않습니다. 사진과 인용은 출처를 밝힙니다.</p>'
+      + '<p><strong style="color:#fff">제보 · 정정 요청</strong><br>사실과 다른 부분, 다뤄 줬으면 하는 사건은 사이트 오픈 시 안내할 창구로 보내 주세요. 확인 후 반영합니다.</p>'
+      + '</div>';
+    h += '<p class="tiny">v0.1 프로토타입입니다. 배너 · 제휴 영역은 디자인 샘플이며 실제 광고 코드는 아직 연결되어 있지 않습니다.</p>';
+    h += '</article>';
+    appEl.innerHTML = h;
+  }
+
+  /* ---------- 동작 ---------- */
+  function setView(v) {
+    document.body.setAttribute('data-view', v);
+    chipsEl.hidden = (v !== 'feed');
+  }
+  function syncTabs(view) {
+    var map = { feed: 'feed', p: 'feed', saved: 'saved', about: 'about' };
+    var active = map[view] || 'feed';
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === active;
+      tabs[i].classList.toggle('on', on);
+      if (on) tabs[i].setAttribute('aria-current', 'page');
+      else tabs[i].removeAttribute('aria-current');
+    }
+  }
+  function goBack() {
+    if (history.length > 1) history.back();
+    else location.hash = '#/';
+  }
+  function reveal(id) {
+    var pw = document.getElementById('paywall');
+    var end = document.getElementById('ending');
+    if (!pw || !end) return;
+    pw.hidden = true;
+    end.hidden = false;
+    end.classList.add('pop');
+    var anchor = document.getElementById('reveal-anchor');
+    if (anchor && anchor.focus) {
+      try { anchor.focus({ preventScroll: true }); } catch (err) { anchor.focus(); }
+    }
+    var top = end.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 74;
+    window.scrollTo({ top: top > 0 ? top : 0, behavior: 'smooth' });
+    toast('결말이 열렸습니다');
+  }
+  function toggleLike(id, btn) {
+    var p = postById(id);
+    if (!p) return;
+    var i = likedIds.indexOf(id);
+    var on = i < 0;
+    if (on) likedIds.push(id); else likedIds.splice(i, 1);
+    writeLS('dopa.liked.v1', likedIds);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var icon = btn.querySelector('.ico');
+    var num = btn.querySelector('.n');
+    if (icon) icon.textContent = on ? '♥' : '♡';
+    if (num) num.textContent = String(p.likes + (on ? 1 : 0));
+    toast(on ? '공감했어요' : '공감을 취소했어요');
+  }
+  function toggleSave(id, btn) {
+    var i = savedIds.indexOf(id);
+    var on = i < 0;
+    if (on) savedIds.push(id); else savedIds.splice(i, 1);
+    writeLS('dopa.saved.v1', savedIds);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var icon = btn.querySelector('.ico');
+    var lab = btn.querySelector('.lab');
+    if (icon) icon.textContent = on ? '★' : '☆';
+    if (lab) lab.textContent = on ? '저장됨' : '저장';
+    toast(on ? '저장했어요 · 저장 탭에서 볼 수 있어요' : '저장을 취소했어요');
+  }
+  function sharePost(id) {
+    var p = postById(id);
+    if (!p) return;
+    var base = location.href.split('#')[0];
+    var url = base + '#/p/' + id;
+    if (navigator.share) {
+      navigator.share({ title: p.title, text: p.hook, url: url }).catch(function () {});
+      return;
+    }
+    copyText(url);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('링크를 복사했어요');
+      }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '링크를 복사했어요' : '주소창의 링크를 복사해 주세요');
+  }
+
+  /* ---------- 라우팅 ---------- */
+  function route() {
+    var raw = location.hash.replace(/^#\/?/, '');
+    var parts = raw ? raw.split('/') : [];
+    var view = parts[0] || 'feed';
+    if (view === 'p' && !postById(parts[1])) {
+      location.hash = '#/';
+      view = 'feed';
+    }
+    setView(view);
+    if (view === 'p') renderPost(postById(parts[1]));
+    else if (view === 'saved') renderSaved();
+    else if (view === 'about') renderAbout();
+    else renderFeed();
+    syncTabs(view);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 스크롤 진행 바 ---------- */
+  function onScroll() {
+    if (document.body.getAttribute('data-view') !== 'p') {
+      scrollEl.classList.remove('on');
+      return;
+    }
+    scrollEl.classList.add('on');
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+    scrollEl.firstElementChild.style.width = pct + '%';
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+
+    var openBtn = closest(el, '[data-open]');
+    if (openBtn) {
+      location.hash = '#/p/' + openBtn.getAttribute('data-open');
+      return;
+    }
+    if (closest(el, '[data-back]')) {
+      e.preventDefault();
+      goBack();
+      return;
+    }
+    var rev = closest(el, '[data-reveal]');
+    if (rev) { reveal(rev.getAttribute('data-reveal')); return; }
+
+    var likeBtn = closest(el, '[data-like]');
+    if (likeBtn) { toggleLike(likeBtn.getAttribute('data-like'), likeBtn); return; }
+
+    var saveBtn = closest(el, '[data-save]');
+    if (saveBtn) { toggleSave(saveBtn.getAttribute('data-save'), saveBtn); return; }
+
+    var shareBtn = closest(el, '[data-share]');
+    if (shareBtn) { sharePost(shareBtn.getAttribute('data-share')); return; }
+
+    if (closest(el, '[data-shop]')) {
+      toast('샘플 카드예요. 실제 링크는 쿠팡 파트너스 가입 후 넣습니다.');
+      return;
+    }
+    var chip = closest(el, '[data-cat]');
+    if (chip) {
+      state.cat = chip.getAttribute('data-cat');
+      renderChips();
+      renderFeed();
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var key = e.key;
+    if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+      var card = closest(e.target, '[data-open]');
+      if (card) {
+        e.preventDefault();
+        location.hash = '#/p/' + card.getAttribute('data-open');
+      }
+      return;
+    }
+    if (key === 'Escape' && document.body.getAttribute('data-view') === 'p') goBack();
+  });
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  /* ---------- 시작 ---------- */
+  renderChips();
+  route();
+  onScroll();
+})();
+
+</script>
+</body>
+</html>
