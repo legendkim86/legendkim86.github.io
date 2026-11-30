@@ -22,7 +22,7 @@
 - **사진 표지**: 글 데이터에 `image: 'images/파일명.jpg'` 를 넣으면 피드 카드와 상세 상단 커버에 사진이 `object-fit: cover`로 꽉 차게 깔립니다. `image`가 없으면 기존처럼 `emoji` + `c1`/`c2` 그라데이션을 씁니다.
 - **카카오 애드핏 배너**: `var AD_SLOT_HTML = '';` 를 찾아 따옴표 안에 발급받은 배너 HTML(스크립트 포함)을 넣습니다. 모든 글의 배너 자리가 그 코드로 바뀝니다. 비워 두면 점선 샘플 자리로 보입니다.
 - **공감 카운터**: `var LIKE_NS = 'legendkim86.github.io';` 와 `LIKE_API` 로 서버를 바꿉니다. 글 id가 그대로 카운터 키가 됩니다(`/get` 은 현재 값, `/hit` 은 +1).
-- **댓글**: `var COMMENTS_ENABLED = true;` 로 바꾸면 utterances 위젯이 붙습니다(앱 설치 선행). `COMMENTS_REPO` 가 저장소 이름입니다.
+- **댓글**: utterances 위젯이 켜져 있습니다(`var COMMENTS_ENABLED = true;`). 글마다 `dopa:글id` 라는 제목의 GitHub 이슈 하나에 댓글이 달립니다. `COMMENTS_REPO` 가 저장소 이름입니다.
 - **쿠팡 파트너스 링크**: `shop: [['📘','상품명','한 줄 설명'], ...]` 의 각 항목에 네 번째 값으로 링크를 넣으면 `['📘','상품명','설명','https://link.coupang.com/...']` 카드가 실제 링크로 바뀝니다. 공정위 문구는 이미 카드 아래에 들어 있습니다.
 - **표지**: `image`가 있으면 사진, 없으면 `emoji` + `c1`/`c2` 그라데이션입니다. 사진은 `images/` 폴더에 두고 경로만 적으면 됩니다.
 
@@ -43,6 +43,6 @@
 ## 아직 없는 것 (프로토타입)
 
 - 조회수는 표시하지 않습니다. (가짜 숫자를 걷어냈습니다. 실제 집계를 붙이려면 공감처럼 카운터를 하나 더 붙이면 됩니다.)
-- 댓글: 코드는 들어 있고 `COMMENTS_ENABLED = false` 로 꺼져 있습니다. GitHub의 **utterances** 앱을 이 저장소에 설치한 뒤 그 값을 `true` 로 바꾸면 글마다 댓글 창이 열립니다. (설치: https://github.com/apps/utterances → Install → 저장소 선택)
+- 댓글: GitHub **utterances** 앱 설치를 마치고 `COMMENTS_ENABLED = true` 로 켰습니다. 글 결말 아래에 댓글 창이 뜨고, 남기려면 GitHub 로그인이 필요합니다. 댓글은 저장소 이슈(`dopa:글id` 제목)로 쌓입니다.
 - 배너·쿠팡 카드에는 실제 광고 코드/제휴 링크가 연결되어 있지 않습니다(위 방법으로 넣으면 됩니다).
 - 관리자 화면(CMS)이 없습니다. 글은 `index.html`을 직접 고쳐서 추가합니다.
