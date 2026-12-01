@@ -212,6 +212,13 @@ body[data-view="p"] .live{display:none}
 .rule span{display:block;font-size:11.5px;line-height:1.68;color:var(--sub);letter-spacing:-.15px;word-break:keep-all}
 .about .body p{font-size:14px;line-height:1.8}
 .tiny{margin:16px 0 0;font-size:9px;line-height:1.7;color:#4f5868;word-break:keep-all}
+.privacy{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line-soft)}
+.privacy h2{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.45px}
+.privacy .pdate{margin:5px 0 14px;font-size:10px;line-height:1.6;color:var(--dim);letter-spacing:-.1px}
+.privacy .rule{border-color:#202634;background:var(--card-2)}
+.privacy .rule:last-child{margin-bottom:0}
+.privacy a{color:var(--amber);text-decoration:none}
+.privacy a:hover{text-decoration:underline}
 
 /* ---------- footer ---------- */
 .sitefoot{margin-top:16px;padding:24px 16px 26px;text-align:center;border-top:1px solid var(--line-soft)}
@@ -1712,6 +1719,14 @@ var POSTS = [
       + '<p><strong style="color:#fff">제보 · 정정 요청</strong><br>사실과 다른 부분, 다뤄 줬으면 하는 사건은 각 글 아래 댓글로 알려 주세요. 확인 후 반영합니다.</p>'
       + '</div>';
     h += '<p class="tiny">배너 · 제휴 영역은 디자인 샘플이며, 실제 광고 코드는 아직 연결되어 있지 않습니다.</p>';
+    h += '<div class="privacy">'
+      + '<h2>개인정보처리방침</h2>'
+      + '<p class="pdate">시행일 2026년 12월 2일</p>'
+      + '<div class="rule"><b>1. 수집하는 개인정보</b><span>도파민 아카이브는 회원가입 없이 운영되며, 이름·전화번호·주소 같은 개인정보를 직접 수집하지 않습니다.</span></div>'
+      + '<div class="rule"><b>2. 방문 통계와 쿠키</b><span>방문 통계 분석을 위해 Google Analytics(GA4)와 쿠키가 사용될 수 있습니다. 쿠키는 브라우저 설정에서 거부하거나 삭제할 수 있고, 그렇게 해도 글을 읽는 데는 지장이 없습니다.</span></div>'
+      + '<div class="rule"><b>3. 외부 링크</b><span>제휴·참고 링크를 눌러 다른 사이트로 이동한 뒤의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</span></div>'
+      + '<div class="rule"><b>4. 문의</b><span>개인정보 관련 문의는 <a href="mailto:kmiso8222@naver.com">kmiso8222@naver.com</a> 으로 보내 주세요.</span></div>'
+      + '</div>';
     h += '</article>';
     appEl.innerHTML = h;
   }
