@@ -1869,9 +1869,15 @@ var POSTS = [
   }
 
   /* ---------- 방문 집계 (GA4) ---------- */
-  function trackPageView() {
+  /* 해시(#/p/...)는 GA4 '페이지 경로'에서 잘려 나가므로, 보고서에서 글이 구분되도록
+     해시 라우트를 /p/<id> 같은 일반 경로 형태로 바꿔 보낸다. */
+  var gaFirstRoute = true;
+  function trackPageView(view, id) {
     if (typeof gtag !== 'function') return;
-    var path = location.pathname + location.hash;
+    var path = '/';
+    if (view === 'p' && id) path = '/p/' + id;
+    else if (view === 'saved') path = '/saved';
+    else if (view === 'about') path = '/about';
     gtag('event', 'page_view', {
       page_title: document.title,
       page_location: location.origin + path,
@@ -1894,7 +1900,10 @@ var POSTS = [
     else if (view === 'about') renderAbout();
     else renderFeed();
     syncTabs(view);
-    trackPageView();
+    /* 첫 로드의 피드 조회는 Google 태그가 자동으로 보내므로 중복해서 세지 않는다. */
+    var initial = gaFirstRoute;
+    gaFirstRoute = false;
+    if (!(initial && view === 'feed')) trackPageView(view, parts[1]);
     window.scrollTo(0, 0);
   }
 
