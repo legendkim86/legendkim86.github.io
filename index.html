@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080c">
 <meta name="color-scheme" content="dark">
+<!-- Google Analytics 4 (도파민 아카이브) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DR9G554S48"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DR9G554S48', { send_page_view: false });
+</script>
 <title>도파민 아카이브 — 실화만 올리는 심야 사건 수집소</title>
 <meta name="description" content="공개 보도·판결·공식 기록으로 확인한 실화 사건만 모아 두는 곳. 결말은 광고 시청 없이 바로 열립니다.">
 <meta property="og:type" content="website">
@@ -1860,6 +1868,17 @@ var POSTS = [
     toast(ok ? '링크를 복사했어요' : '주소창의 링크를 복사해 주세요');
   }
 
+  /* ---------- 방문 집계 (GA4) ---------- */
+  function trackPageView() {
+    if (typeof gtag !== 'function') return;
+    var path = location.pathname + location.hash;
+    gtag('event', 'page_view', {
+      page_title: document.title,
+      page_location: location.origin + path,
+      page_path: path
+    });
+  }
+
   /* ---------- 라우팅 ---------- */
   function route() {
     var raw = location.hash.replace(/^#\/?/, '');
@@ -1875,6 +1894,7 @@ var POSTS = [
     else if (view === 'about') renderAbout();
     else renderFeed();
     syncTabs(view);
+    trackPageView();
     window.scrollTo(0, 0);
   }
 
