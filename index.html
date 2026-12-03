@@ -180,6 +180,9 @@ body[data-view="p"] .live{display:none}
 .pcard+.pcard{margin-top:7px}
 .pcard:hover{border-color:#2f384c}
 .thumb{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:#191f2b;border:1px solid var(--line)}
+.pcard.has-img{grid-template-columns:60px minmax(0,1fr) auto;padding:9px 11px}
+.thumb.thumbimg{display:block;width:60px;height:120px;padding:0;overflow:hidden;background:#fff;border-radius:9px}
+.thumb.thumbimg img{display:block;width:60px;height:120px;object-fit:contain;border-radius:8px}
 .ptxt{min-width:0}
 .ptxt b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px;color:var(--txt)}
 .ptxt span{display:block;margin-top:2px;font-size:10px;line-height:1.4;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2122,7 +2125,7 @@ var POSTS = [
      모든 글의 배너 자리가 그 코드로 바뀝니다. 비워 두면 샘플 자리로 보입니다. */
   var AD_SLOT_HTML = '';
 
-  /* 쿠팡 파트너스 제휴 상품: 사용자가 발급한 실제 링크 6개.
+  /* 쿠팡 파트너스 제휴 상품: 사용자가 발급한 실제 링크 7개.
      어떤 상품이 어느 글에 붙는지는 아래 PARTNER_BY_POST / PARTNER_DEFAULT에서 정합니다. */
   var PARTNER_PRODUCTS = [
     { key: 'mackerel', emoji: '🥫', name: '샘표 조림 전용 고등어 통조림 400g, 4개', desc: '400g 4개입, 간단히 데워 먹는 한 끼', url: 'https://link.coupang.com/a/jbhR0CdcFo' },
@@ -2130,7 +2133,8 @@ var POSTS = [
     { key: 'wipes', emoji: '🧻', name: '베베숲 오리진 유아물티슈 캡형', desc: '캡형 유아물티슈, 집에서 두루 쓰는 기본', url: 'https://link.coupang.com/a/jbhYuGQULI' },
     { key: 'curry', emoji: '🍛', name: '카레여왕 구운마늘 앤 양파 진한 맛 108g, 2개', desc: '108g 2개입, 구운마늘·양파로 진하게 끓인 카레', url: 'https://link.coupang.com/a/jbk34t7fW0' },
     { key: 'pension', emoji: '🏡', name: '제주 라임 펜션 (제주시 도두동, 공항까지 차량 10분)', desc: '제주시 도두봉·무지개해안도로 도보권, 1박 기준', url: 'https://link.coupang.com/a/jblauBXa5k' },
-    { key: 'steel-necklace', emoji: '💎', name: '다예품 18k도금 변색없는 써지컬스틸 목걸이', desc: '18k 도금 써지컬스틸, 변색 없는 데일리 목걸이', url: 'https://link.coupang.com/a/jblRnK0FUG' }
+    { key: 'steel-necklace', emoji: '💎', name: '다예품 18k도금 변색없는 써지컬스틸 목걸이', desc: '18k 도금 써지컬스틸, 변색 없는 데일리 목걸이', url: 'https://link.coupang.com/a/jblRnK0FUG' },
+    { key: 'stand-tongs', emoji: '🍳', name: '바겐슈타이거 플래티넘 실리콘 스탠딩집게, 머스타드, 라이트그레이, 2개', desc: '머스타드·라이트그레이 2개입, 세워 두는 실리콘 집게', url: 'https://link.coupang.com/a/jbu6n3iDoy', img: 'https://img3c.coupangcdn.com/image/affiliate/banner/b0c1e058606d9f6e624e890eb0e2bd63@2x.jpg' }
   ];
 
   /* 글별 전용 상품 (key, 배열 순서대로) — 여기 적힌 상품만 그 글에 노출됩니다. */
@@ -2139,8 +2143,8 @@ var POSTS = [
     'mai-watanabe': ['mackerel'],
     'necklace': ['steel-necklace']
   };
-  /* 전용 상품이 없는 일반 글에 번갈아 노출할 범용 상품 (숨37도 에센스 · 베베숲 물티슈) */
-  var PARTNER_DEFAULT = ['essence', 'wipes'];
+  /* 전용 상품이 없는 일반 글에 함께 노출할 범용 상품 (스탠딩집게 · 숨37도 에센스 · 베베숲 물티슈) */
+  var PARTNER_DEFAULT = ['stand-tongs', 'essence', 'wipes'];
 
   /* ---------- 저장소 ---------- */
   function readLS(key, fallback) {
@@ -2292,7 +2296,7 @@ var POSTS = [
     return -1;
   }
   /* 글에 노출할 상품만 골라 순서대로 돌려줍니다.
-     글별 전용 목록이 없으면 범용 상품 2종을 글 순서대로 한 칸씩 번갈아 씁니다. */
+     글별 전용 목록이 없으면 범용 상품들을 글 순서대로 한 칸씩 돌려 가며 보여 줍니다. */
   function partnerList(p) {
     var keys = PARTNER_BY_POST[p.id];
     if (!keys) {
@@ -2309,14 +2313,17 @@ var POSTS = [
   }
   function shopHTML(p) {
     /* 고유정 글은 카레·제주 펜션만, 와타나베 마이 글은 고등어 통조림만,
-       나머지 글은 범용 2종(에센스·물티슈)만 번갈아 노출 */
+       나머지 글은 범용 상품(스탠딩집게·에센스·물티슈)만 번갈아 노출 */
     var list = partnerList(p);
     if (!list.length) return '';
     var rows = '';
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
-      rows += '<a class="pcard" href="' + it.url + '" target="_blank" rel="sponsored noopener noreferrer">'
-        + '<span class="thumb" aria-hidden="true">' + it.emoji + '</span>'
+      var thumb = it.img
+        ? '<span class="thumb thumbimg"><img src="' + it.img + '" alt="' + it.name.replace(/"/g, '&quot;') + '" width="120" height="240" referrerpolicy="unsafe-url" loading="lazy"></span>'
+        : '<span class="thumb" aria-hidden="true">' + it.emoji + '</span>';
+      rows += '<a class="pcard' + (it.img ? ' has-img' : '') + '" href="' + it.url + '" target="_blank" referrerpolicy="unsafe-url" rel="sponsored noopener noreferrer">'
+        + thumb
         + '<span class="ptxt"><b>' + it.name + '</b><span>' + it.desc + '</span></span>'
         + '<span class="go">보기 →</span></a>';
     }
