@@ -1728,8 +1728,8 @@ var POSTS = [
      모든 글의 배너 자리가 그 코드로 바뀝니다. 비워 두면 샘플 자리로 보입니다. */
   var AD_SLOT_HTML = '';
 
-  /* 쿠팡 파트너스 제휴 상품: 사용자가 발급한 실제 링크 3개.
-     글마다 시작 상품을 한 칸씩 돌려 세 상품이 고르게 노출되게 합니다. */
+  /* 쿠팡 파트너스 제휴 상품: 사용자가 발급한 실제 링크 5개.
+     어떤 상품이 어느 글에 붙는지는 아래 PARTNER_BY_POST / PARTNER_DEFAULT에서 정합니다. */
   var PARTNER_PRODUCTS = [
     { key: 'mackerel', emoji: '🥫', name: '샘표 조림 전용 고등어 통조림 400g, 4개', desc: '400g 4개입, 간단히 데워 먹는 한 끼', url: 'https://link.coupang.com/a/jbhR0CdcFo' },
     { key: 'essence', emoji: '💧', name: '숨37도 시크릿 에센스 스페셜 기획세트 45ml', desc: '45ml 기획세트, 밤 루틴용 에센스', url: 'https://link.coupang.com/a/jbhWPMQlwq' },
@@ -1738,11 +1738,13 @@ var POSTS = [
     { key: 'pension', emoji: '🏡', name: '제주 라임 펜션 (제주시 도두동, 공항까지 차량 10분)', desc: '제주시 도두봉·무지개해안도로 도보권, 1박 기준', url: 'https://link.coupang.com/a/jblauBXa5k' }
   ];
 
-  /* 글별로 맨 앞에 고정할 상품 (key, 배열 순서대로). 없으면 글 순서대로 한 칸씩 회전 */
-  var PARTNER_FIRST = {
+  /* 글별 전용 상품 (key, 배열 순서대로) — 여기 적힌 상품만 그 글에 노출됩니다. */
+  var PARTNER_BY_POST = {
     'koh-yujeong': ['curry', 'pension'],
     'mai-watanabe': ['mackerel']
   };
+  /* 전용 상품이 없는 일반 글에 번갈아 노출할 범용 상품 (숨37도 에센스 · 베베숲 물티슈) */
+  var PARTNER_DEFAULT = ['essence', 'wipes'];
 
   /* ---------- 저장소 ---------- */
   function readLS(key, fallback) {
@@ -1889,31 +1891,34 @@ var POSTS = [
       + '<span>광고 스크립트를 붙여넣는 자리입니다 (샘플)</span>'
       + '</div>';
   }
-  function partnerOrder(p) {
-    var n = PARTNER_PRODUCTS.length;
-    var order = [];
-    var used = {};
-    var pins = PARTNER_FIRST[p.id] || [];
-    for (var i = 0; i < pins.length; i++) {
-      for (var k = 0; k < n; k++) {
-        if (PARTNER_PRODUCTS[k].key === pins[i] && !used[k]) { used[k] = 1; order.push(k); }
-      }
+  function partnerIndex(key) {
+    for (var i = 0; i < PARTNER_PRODUCTS.length; i++) if (PARTNER_PRODUCTS[i].key === key) return i;
+    return -1;
+  }
+  /* 글에 노출할 상품만 골라 순서대로 돌려줍니다.
+     글별 전용 목록이 없으면 범용 상품 2종을 글 순서대로 한 칸씩 번갈아 씁니다. */
+  function partnerList(p) {
+    var keys = PARTNER_BY_POST[p.id];
+    if (!keys) {
+      var idx = POSTS.indexOf(p);
+      var start = (idx < 0 ? 0 : idx) % PARTNER_DEFAULT.length;
+      keys = PARTNER_DEFAULT.slice(start).concat(PARTNER_DEFAULT.slice(0, start));
     }
-    var idx = POSTS.indexOf(p);
-    var start = (idx < 0 ? 0 : idx) % n;
-    for (var j = 0; j < n; j++) {
-      var c = (start + j) % n;
-      if (!used[c]) { used[c] = 1; order.push(c); }
+    var list = [];
+    for (var i = 0; i < keys.length; i++) {
+      var k = partnerIndex(keys[i]);
+      if (k >= 0 && list.indexOf(PARTNER_PRODUCTS[k]) === -1) list.push(PARTNER_PRODUCTS[k]);
     }
-    return order;
+    return list;
   }
   function shopHTML(p) {
-    var n = PARTNER_PRODUCTS.length;
-    /* 고유정 글은 카레→제주 펜션, 와타나베 마이 글은 고등어 통조림부터, 나머지는 글 순서대로 한 칸씩 회전 */
-    var order = partnerOrder(p);
+    /* 고유정 글은 카레·제주 펜션만, 와타나베 마이 글은 고등어 통조림만,
+       나머지 글은 범용 2종(에센스·물티슈)만 번갈아 노출 */
+    var list = partnerList(p);
+    if (!list.length) return '';
     var rows = '';
-    for (var i = 0; i < n; i++) {
-      var it = PARTNER_PRODUCTS[order[i]];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
       rows += '<a class="pcard" href="' + it.url + '" target="_blank" rel="sponsored noopener noreferrer">'
         + '<span class="thumb" aria-hidden="true">' + it.emoji + '</span>'
         + '<span class="ptxt"><b>' + it.name + '</b><span>' + it.desc + '</span></span>'
