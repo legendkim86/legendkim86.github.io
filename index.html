@@ -1728,20 +1728,22 @@ var POSTS = [
      모든 글의 배너 자리가 그 코드로 바뀝니다. 비워 두면 샘플 자리로 보입니다. */
   var AD_SLOT_HTML = '';
 
-  /* 쿠팡 파트너스 제휴 상품: 사용자가 발급한 실제 링크 5개.
+  /* 쿠팡 파트너스 제휴 상품: 사용자가 발급한 실제 링크 6개.
      어떤 상품이 어느 글에 붙는지는 아래 PARTNER_BY_POST / PARTNER_DEFAULT에서 정합니다. */
   var PARTNER_PRODUCTS = [
     { key: 'mackerel', emoji: '🥫', name: '샘표 조림 전용 고등어 통조림 400g, 4개', desc: '400g 4개입, 간단히 데워 먹는 한 끼', url: 'https://link.coupang.com/a/jbhR0CdcFo' },
     { key: 'essence', emoji: '💧', name: '숨37도 시크릿 에센스 스페셜 기획세트 45ml', desc: '45ml 기획세트, 밤 루틴용 에센스', url: 'https://link.coupang.com/a/jbhWPMQlwq' },
     { key: 'wipes', emoji: '🧻', name: '베베숲 오리진 유아물티슈 캡형', desc: '캡형 유아물티슈, 집에서 두루 쓰는 기본', url: 'https://link.coupang.com/a/jbhYuGQULI' },
     { key: 'curry', emoji: '🍛', name: '카레여왕 구운마늘 앤 양파 진한 맛 108g, 2개', desc: '108g 2개입, 구운마늘·양파로 진하게 끓인 카레', url: 'https://link.coupang.com/a/jbk34t7fW0' },
-    { key: 'pension', emoji: '🏡', name: '제주 라임 펜션 (제주시 도두동, 공항까지 차량 10분)', desc: '제주시 도두봉·무지개해안도로 도보권, 1박 기준', url: 'https://link.coupang.com/a/jblauBXa5k' }
+    { key: 'pension', emoji: '🏡', name: '제주 라임 펜션 (제주시 도두동, 공항까지 차량 10분)', desc: '제주시 도두봉·무지개해안도로 도보권, 1박 기준', url: 'https://link.coupang.com/a/jblauBXa5k' },
+    { key: 'steel-necklace', emoji: '💎', name: '다예품 18k도금 변색없는 써지컬스틸 목걸이', desc: '18k 도금 써지컬스틸, 변색 없는 데일리 목걸이', url: 'https://link.coupang.com/a/jblRnK0FUG' }
   ];
 
   /* 글별 전용 상품 (key, 배열 순서대로) — 여기 적힌 상품만 그 글에 노출됩니다. */
   var PARTNER_BY_POST = {
     'koh-yujeong': ['curry', 'pension'],
-    'mai-watanabe': ['mackerel']
+    'mai-watanabe': ['mackerel'],
+    'necklace': ['steel-necklace']
   };
   /* 전용 상품이 없는 일반 글에 번갈아 노출할 범용 상품 (숨37도 에센스 · 베베숲 물티슈) */
   var PARTNER_DEFAULT = ['essence', 'wipes'];
