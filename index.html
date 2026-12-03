@@ -1731,10 +1731,14 @@ var POSTS = [
   /* 쿠팡 파트너스 제휴 상품: 사용자가 발급한 실제 링크 3개.
      글마다 시작 상품을 한 칸씩 돌려 세 상품이 고르게 노출되게 합니다. */
   var PARTNER_PRODUCTS = [
-    { emoji: '🥫', name: '샘표 조림 전용 고등어 통조림 400g, 4개', desc: '400g 4개입, 간단히 데워 먹는 한 끼', url: 'https://link.coupang.com/a/jbhR0CdcFo' },
-    { emoji: '💧', name: '숨37도 시크릿 에센스 스페셜 기획세트 45ml', desc: '45ml 기획세트, 밤 루틴용 에센스', url: 'https://link.coupang.com/a/jbhWPMQlwq' },
-    { emoji: '🧻', name: '베베숲 오리진 유아물티슈 캡형', desc: '캡형 유아물티슈, 집에서 두루 쓰는 기본', url: 'https://link.coupang.com/a/jbhYuGQULI' }
+    { key: 'mackerel', emoji: '🥫', name: '샘표 조림 전용 고등어 통조림 400g, 4개', desc: '400g 4개입, 간단히 데워 먹는 한 끼', url: 'https://link.coupang.com/a/jbhR0CdcFo' },
+    { key: 'essence', emoji: '💧', name: '숨37도 시크릿 에센스 스페셜 기획세트 45ml', desc: '45ml 기획세트, 밤 루틴용 에센스', url: 'https://link.coupang.com/a/jbhWPMQlwq' },
+    { key: 'wipes', emoji: '🧻', name: '베베숲 오리진 유아물티슈 캡형', desc: '캡형 유아물티슈, 집에서 두루 쓰는 기본', url: 'https://link.coupang.com/a/jbhYuGQULI' },
+    { key: 'curry', emoji: '🍛', name: '카레여왕 구운마늘 앤 양파 진한 맛 108g, 2개', desc: '108g 2개입, 구운마늘·양파로 진하게 끓인 카레', url: 'https://link.coupang.com/a/jbk34t7fW0' }
   ];
+
+  /* 글별로 맨 앞에 고정할 상품 (key). 없으면 글 순서대로 한 칸씩 회전 */
+  var PARTNER_FIRST = { 'koh-yujeong': 'curry', 'mai-watanabe': 'mackerel' };
 
   /* ---------- 저장소 ---------- */
   function readLS(key, fallback) {
@@ -1881,11 +1885,19 @@ var POSTS = [
       + '<span>광고 스크립트를 붙여넣는 자리입니다 (샘플)</span>'
       + '</div>';
   }
-  function shopHTML(p) {
-    var idx = POSTS.indexOf(p);
+  function partnerStart(p) {
     var n = PARTNER_PRODUCTS.length;
-    /* 와타나베 마이 글은 고등어 통조림(0번)부터, 나머지는 글 순서대로 한 칸씩 회전 */
-    var start = (p.id === 'mai-watanabe') ? 0 : ((idx < 0 ? 0 : idx) % n);
+    var pin = PARTNER_FIRST[p.id];
+    if (pin) {
+      for (var k = 0; k < n; k++) if (PARTNER_PRODUCTS[k].key === pin) return k;
+    }
+    var idx = POSTS.indexOf(p);
+    return (idx < 0 ? 0 : idx) % n;
+  }
+  function shopHTML(p) {
+    var n = PARTNER_PRODUCTS.length;
+    /* 고유정 글은 카레, 와타나베 마이 글은 고등어 통조림부터, 나머지는 글 순서대로 한 칸씩 회전 */
+    var start = partnerStart(p);
     var rows = '';
     for (var i = 0; i < n; i++) {
       var it = PARTNER_PRODUCTS[(start + i) % n];
