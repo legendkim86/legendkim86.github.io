@@ -113,7 +113,15 @@ body[data-view="p"] .live{display:none}
 .fbarc:hover .fbarc-go{filter:brightness(1.12)}
 .fbarc:hover .fbarc-name{color:#fff}
 .fbarc:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:10px}
-.fbanner .disclosure{margin:7px 0 0;font-size:9px;line-height:1.5;color:#6f7889}
+.fbarc:not([hidden]){animation:fbfade .32s ease}
+@keyframes fbfade{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+.fbfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:7px}
+.fbanner .disclosure{margin:0;flex:1 1 auto;min-width:0;font-size:9px;line-height:1.5;color:#6f7889}
+.fbdots{flex:0 0 auto;display:flex;gap:4px}
+.fbdot{appearance:none;-webkit-appearance:none;width:18px;height:18px;padding:0;border-radius:50%;border:1px solid rgba(155,140,255,.4);background:rgba(255,255,255,.05);color:var(--sub);font-size:8.5px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.fbdot.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,#ff2f63,#9b8cff);box-shadow:0 0 8px rgba(255,47,99,.4)}
+.fbdot:hover{border-color:rgba(255,47,99,.65)}
+.fbdot:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:13px;padding:12px;width:100%;text-align:left;background:linear-gradient(180deg,var(--card),#0e1219);border:1px solid var(--line-soft);border-radius:16px;cursor:pointer;transition:transform .16s ease,border-color .2s ease}
 .card+.card{margin-top:10px}
 .card:active{transform:scale(.985)}
@@ -5831,7 +5839,7 @@ var POSTS = [
     { key: 'hanwoo-beef', emoji: '🥩', name: '우미우 한우 1++(9) 설도 구이용 (냉장), 200g, 1개', desc: '1++(9) 한우 설도 구이용 200g', url: 'https://link.coupang.com/a/jcTipTjMQu', img: 'https://image11.coupangcdn.com/image/affiliate/banner/1471c3679056f17edffa7e35c060d9aa@2x.jpg' },
     { key: 'mackerel', emoji: '🥫', name: '샘표 조림 전용 고등어 통조림 400g, 4개', desc: '400g 4개입, 간단히 데워 먹는 한 끼', url: 'https://link.coupang.com/a/jbhR0CdcFo' },
     { key: 'essence', emoji: '💧', name: '숨37도 시크릿 에센스 스페셜 기획세트 45ml', desc: '45ml 기획세트, 밤 루틴용 에센스', url: 'https://link.coupang.com/a/jbhWPMQlwq' },
-    { key: 'wipes', emoji: '🧻', name: '베베숲 오리진 유아물티슈 캡형', desc: '캡형 유아물티슈, 집에서 두루 쓰는 기본', url: 'https://link.coupang.com/a/jbhYuGQULI' },
+    { key: 'wipes', emoji: '🧻', name: '베베숲 오리진 유아물티슈 캡형, 50g, 100매, 10개', desc: '100매 10개입, 집에서 두루 쓰는 캡형 물티슈', url: 'https://link.coupang.com/a/jCMmrCgMyO', img: 'https://image13.coupangcdn.com/image/affiliate/banner/2553b91a1fbc6ed6e828a163e6674122@2x.jpg' },
     { key: 'curry', emoji: '🍛', name: '카레여왕 구운마늘 앤 양파 진한 맛, 108g, 2개', desc: '108g 2개입, 구운마늘·양파로 진하게 끓인 카레', url: 'https://link.coupang.com/a/jbvz6ahLrg', img: 'https://image1.coupangcdn.com/image/affiliate/banner/7699d909f0552e1338436ff9112dd3c6@2x.jpg' },
     { key: 'pension', emoji: '🏡', name: '[서귀포시] 바다랑파도랑 펜션', desc: '서귀포시 바다랑파도랑 펜션 · 쿠팡 트래블', url: 'https://link.coupang.com/a/jbvCxR1Zw4', img: 'https://img3a.coupangcdn.com/image/affiliate/banner/e537aa662f5c03811e00befaab38d155@2x.jpg' },
     { key: 'steel-necklace', emoji: '💎', name: '다예품 18k도금 변색없는 써지컬스틸 목걸이', desc: '18k 도금 써지컬스틸, 변색 없는 데일리 목걸이', url: 'https://link.coupang.com/a/jblRnK0FUG' },
@@ -5956,6 +5964,7 @@ var POSTS = [
     }
     h += '</section>';
     appEl.innerHTML = h;
+    startFeedBanner();
   }
 
   /* ---------- 저장한 글 ---------- */
@@ -6033,26 +6042,76 @@ var POSTS = [
     return '<div class="shop"><div class="shophead"><h3>이 사건에 어울리는 것</h3><span class="adchip">AD · 쿠팡 파트너스</span></div>'
       + rows + '</div>';
   }
-  /* 피드 맨 위 가로형 쿠팡 파트너스 배너 — 지정 상품(몽베스트 생수) 고정 노출 */
-  var FEED_PARTNER_KEY = 'mong-best-water';
-  function feedPartner() {
-    var k = partnerIndex(FEED_PARTNER_KEY);
-    if (k >= 0 && PARTNER_PRODUCTS[k].img) return PARTNER_PRODUCTS[k];
-    for (var i = 0; i < PARTNER_PRODUCTS.length; i++) if (PARTNER_PRODUCTS[i].img) return PARTNER_PRODUCTS[i];
-    return null;
+  /* 피드 맨 위 가로형 쿠팡 파트너스 배너 — 지정 상품 2개(몽베스트 생수 · 베베숲 물티슈)를 4.5초 자동 슬라이드 + 1·2 버튼으로 전환 */
+  var FEED_PARTNER_KEYS = ['mong-best-water', 'wipes'];
+  var FEED_ROTATE_MS = 4500;
+  var feedBannerTimer = null;
+  function feedPartnerList() {
+    var list = [];
+    for (var i = 0; i < FEED_PARTNER_KEYS.length; i++) {
+      var k = partnerIndex(FEED_PARTNER_KEYS[i]);
+      if (k >= 0 && PARTNER_PRODUCTS[k].img && list.indexOf(PARTNER_PRODUCTS[k]) === -1) list.push(PARTNER_PRODUCTS[k]);
+    }
+    if (!list.length) {
+      for (var j = 0; j < PARTNER_PRODUCTS.length; j++) if (PARTNER_PRODUCTS[j].img) { list.push(PARTNER_PRODUCTS[j]); break; }
+    }
+    return list;
   }
   function feedBannerHTML() {
-    var it = feedPartner();
-    if (!it) return '';
-    return '<div class="fbanner" role="complementary" aria-label="광고 · 쿠팡 파트너스">'
-      + '<a class="fbarc" href="' + it.url + '" target="_blank" referrerpolicy="unsafe-url" rel="sponsored noopener noreferrer">'
-      + '<span class="fbarc-thumb"><img src="' + it.img + '" alt="' + it.name.replace(/"/g, '&quot;') + '" width="48" height="96" referrerpolicy="unsafe-url" loading="lazy"></span>'
-      + '<span class="fbarc-txt"><span class="fbarc-tag"><i aria-hidden="true"></i>AD · 쿠팡 파트너스</span>'
-      + '<b class="fbarc-name">' + it.name + '</b>'
-      + '<span class="fbarc-desc">' + it.desc + '</span></span>'
-      + '<span class="fbarc-go">보기 →</span></a>'
-      + '<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
-      + '</div>';
+    var list = feedPartnerList();
+    if (!list.length) return '';
+    var slides = '', dots = '';
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      slides += '<a class="fbarc" data-fbslide="' + i + '"' + (i ? ' hidden' : '') + ' href="' + it.url + '" target="_blank" referrerpolicy="unsafe-url" rel="sponsored noopener noreferrer">'
+        + '<span class="fbarc-thumb"><img src="' + it.img + '" alt="' + it.name.replace(/"/g, '&quot;') + '" width="48" height="96" referrerpolicy="unsafe-url" loading="lazy"></span>'
+        + '<span class="fbarc-txt"><span class="fbarc-tag"><i aria-hidden="true"></i>AD · 쿠팡 파트너스</span>'
+        + '<b class="fbarc-name">' + it.name + '</b>'
+        + '<span class="fbarc-desc">' + it.desc + '</span></span>'
+        + '<span class="fbarc-go">보기 →</span></a>';
+      if (list.length > 1) dots += '<button class="fbdot' + (i ? '' : ' on') + '" type="button" data-fbdot="' + i + '" aria-label="' + (i + 1) + '번째 상품 보기" aria-pressed="' + (i ? 'false' : 'true') + '">' + (i + 1) + '</button>';
+    }
+    return '<div class="fbanner" role="complementary" aria-label="광고 · 쿠팡 파트너스" data-fbidx="0">' + slides
+      + '<div class="fbfoot"><p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
+      + (dots ? '<span class="fbdots" role="group" aria-label="배너 상품 전환">' + dots + '</span>' : '')
+      + '</div></div>';
+  }
+  function fbShow(idx) {
+    var box = document.querySelector('.fbanner');
+    if (!box) return;
+    var slides = box.querySelectorAll('.fbarc');
+    var dots = box.querySelectorAll('.fbdot');
+    if (!slides.length) return;
+    idx = ((idx % slides.length) + slides.length) % slides.length;
+    box.setAttribute('data-fbidx', String(idx));
+    for (var i = 0; i < slides.length; i++) {
+      if (i === idx) slides[i].removeAttribute('hidden'); else slides[i].setAttribute('hidden', '');
+    }
+    for (var j = 0; j < dots.length; j++) {
+      var on = j === idx;
+      dots[j].classList.toggle('on', on);
+      dots[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function resetFeedBannerTimer() {
+    if (feedBannerTimer) { clearInterval(feedBannerTimer); feedBannerTimer = null; }
+    var box = document.querySelector('.fbanner');
+    if (!box || box.querySelectorAll('.fbarc').length < 2) return;
+    feedBannerTimer = setInterval(function () {
+      if (!document.querySelector('.fbanner')) { clearInterval(feedBannerTimer); feedBannerTimer = null; return; }
+      if (document.hidden) return;
+      var cur = parseInt(box.getAttribute('data-fbidx') || '0', 10) || 0;
+      fbShow(cur + 1);
+    }, FEED_ROTATE_MS);
+  }
+  function startFeedBanner() {
+    if (feedBannerTimer) { clearInterval(feedBannerTimer); feedBannerTimer = null; }
+    var box = document.querySelector('.fbanner');
+    if (!box) return;
+    fbShow(0);
+    resetFeedBannerTimer();
+    box.addEventListener('mouseenter', function () { if (feedBannerTimer) { clearInterval(feedBannerTimer); feedBannerTimer = null; } });
+    box.addEventListener('mouseleave', resetFeedBannerTimer);
   }
   function sourcesHTML(p) {
     var rows = '';
@@ -6405,6 +6464,14 @@ var POSTS = [
 
     var shareBtn = closest(el, '[data-share]');
     if (shareBtn) { sharePost(shareBtn.getAttribute('data-share')); return; }
+
+    var fbdot = closest(el, '[data-fbdot]');
+    if (fbdot) {
+      e.preventDefault();
+      fbShow(parseInt(fbdot.getAttribute('data-fbdot'), 10) || 0);
+      resetFeedBannerTimer();
+      return;
+    }
 
     var chip = closest(el, '[data-cat]');
     if (chip) {
