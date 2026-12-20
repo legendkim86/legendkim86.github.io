@@ -270,12 +270,15 @@ body[data-view="p"] .live{display:none}
   .cover{width:82px;min-height:82px}
   .reader h1{font-size:21.5px}
   .body p{font-size:15px}
+}
+@media (max-width:379px){
   .topbar{gap:8px;padding-left:13px;padding-right:13px}
   .brand{gap:8px}
-  .brandtext b{font-size:15px}
+  .brandtext b{font-size:14.5px;letter-spacing:-.4px}
+  .brandtext small{font-size:9.5px}
   .topactions{gap:4px}
-  .live{padding:5px 6px;letter-spacing:.1em}
-  .arcade-btn{font-size:10.5px;padding:6px 9px;gap:3px}
+  .live{padding:4px 6px;letter-spacing:.1em;font-size:8.5px}
+  .arcade-btn{font-size:10px;padding:6px 8px;gap:3px}
   .fbanner{padding:9px 8px 8px}
   .fbarc{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
   .fbarc-thumb,.fbarc-thumb img{width:44px;height:88px}
@@ -5832,7 +5835,8 @@ var POSTS = [
     { key: 'curry', emoji: '🍛', name: '카레여왕 구운마늘 앤 양파 진한 맛, 108g, 2개', desc: '108g 2개입, 구운마늘·양파로 진하게 끓인 카레', url: 'https://link.coupang.com/a/jbvz6ahLrg', img: 'https://image1.coupangcdn.com/image/affiliate/banner/7699d909f0552e1338436ff9112dd3c6@2x.jpg' },
     { key: 'pension', emoji: '🏡', name: '[서귀포시] 바다랑파도랑 펜션', desc: '서귀포시 바다랑파도랑 펜션 · 쿠팡 트래블', url: 'https://link.coupang.com/a/jbvCxR1Zw4', img: 'https://img3a.coupangcdn.com/image/affiliate/banner/e537aa662f5c03811e00befaab38d155@2x.jpg' },
     { key: 'steel-necklace', emoji: '💎', name: '다예품 18k도금 변색없는 써지컬스틸 목걸이', desc: '18k 도금 써지컬스틸, 변색 없는 데일리 목걸이', url: 'https://link.coupang.com/a/jblRnK0FUG' },
-    { key: 'stand-tongs', emoji: '🍳', name: '바겐슈타이거 플래티넘 실리콘 스탠딩집게, 머스타드, 라이트그레이, 2개', desc: '머스타드·라이트그레이 2개입, 세워 두는 실리콘 집게', url: 'https://link.coupang.com/a/jbu6n3iDoy', img: 'https://img3c.coupangcdn.com/image/affiliate/banner/b0c1e058606d9f6e624e890eb0e2bd63@2x.jpg' }
+    { key: 'stand-tongs', emoji: '🍳', name: '바겐슈타이거 플래티넘 실리콘 스탠딩집게, 머스타드, 라이트그레이, 2개', desc: '머스타드·라이트그레이 2개입, 세워 두는 실리콘 집게', url: 'https://link.coupang.com/a/jbu6n3iDoy', img: 'https://img3c.coupangcdn.com/image/affiliate/banner/b0c1e058606d9f6e624e890eb0e2bd63@2x.jpg' },
+    { key: 'mong-best-water', emoji: '💧', name: '몽베스트 위드어스 무라벨 생수, 330ml, 80개', desc: '330ml 80개입, 라벨 없는 깔끔한 생수', url: 'https://link.coupang.com/a/jCMeJHPUOW', img: 'https://image12.coupangcdn.com/image/affiliate/banner/eae3e5b51c83e20c5f70e1c6170cbf32@2x.jpg' }
   ];
 
   /* 글별 전용 상품 (key, 배열 순서대로) — 여기 적힌 상품만 그 글에 노출됩니다. */
@@ -6029,14 +6033,13 @@ var POSTS = [
     return '<div class="shop"><div class="shophead"><h3>이 사건에 어울리는 것</h3><span class="adchip">AD · 쿠팡 파트너스</span></div>'
       + rows + '</div>';
   }
-  /* 피드 맨 위 가로형 쿠팡 파트너스 배너 — img가 있는 실제 제휴 상품 중 날짜 기준으로 하루에 하나씩 노출 */
+  /* 피드 맨 위 가로형 쿠팡 파트너스 배너 — 지정 상품(몽베스트 생수) 고정 노출 */
+  var FEED_PARTNER_KEY = 'mong-best-water';
   function feedPartner() {
-    var withImg = [];
-    for (var i = 0; i < PARTNER_PRODUCTS.length; i++) if (PARTNER_PRODUCTS[i].img) withImg.push(PARTNER_PRODUCTS[i]);
-    if (!withImg.length) return null;
-    var d = new Date();
-    var seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
-    return withImg[seed % withImg.length];
+    var k = partnerIndex(FEED_PARTNER_KEY);
+    if (k >= 0 && PARTNER_PRODUCTS[k].img) return PARTNER_PRODUCTS[k];
+    for (var i = 0; i < PARTNER_PRODUCTS.length; i++) if (PARTNER_PRODUCTS[i].img) return PARTNER_PRODUCTS[i];
+    return null;
   }
   function feedBannerHTML() {
     var it = feedPartner();
