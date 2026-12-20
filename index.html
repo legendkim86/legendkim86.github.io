@@ -72,11 +72,16 @@ button{font-family:inherit}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .logo{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:linear-gradient(145deg,#ff2f63,#ff8a3c);box-shadow:0 6px 18px rgba(255,47,99,.32),inset 0 1px 0 rgba(255,255,255,.4)}
 .brandtext{display:block;min-width:0}
-.brandtext b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.55px;line-height:1.1}
+.brandtext b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.55px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brandtext small{display:block;font-size:10px;color:var(--dim);margin-top:3px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--hot);background:rgba(255,47,99,.09);border:1px solid rgba(255,47,99,.3);padding:5px 8px;border-radius:999px}
+.topactions{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--hot);background:rgba(255,47,99,.09);border:1px solid rgba(255,47,99,.3);padding:5px 8px;border-radius:999px;white-space:nowrap}
 .live i{width:5px;height:5px;border-radius:50%;background:var(--hot);animation:blink 1.7s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.arcade-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:-.25px;line-height:1;color:#fff;padding:7px 11px;border-radius:999px;background:linear-gradient(135deg,rgba(255,47,99,.24),rgba(155,140,255,.24));border:1px solid rgba(155,140,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 12px rgba(255,47,99,.22),0 0 18px rgba(155,140,255,.16);transition:transform .16s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.arcade-btn:hover{border-color:rgba(255,47,99,.7);background:linear-gradient(135deg,rgba(255,47,99,.36),rgba(155,140,255,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 16px rgba(255,47,99,.34),0 0 22px rgba(155,140,255,.24)}
+.arcade-btn:active{transform:scale(.96)}
+.arcade-btn:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 body[data-view="p"] .live{display:none}
 
 /* ---------- chips ---------- */
@@ -250,6 +255,12 @@ body[data-view="p"] .live{display:none}
   .cover{width:82px;min-height:82px}
   .reader h1{font-size:21.5px}
   .body p{font-size:15px}
+  .topbar{gap:8px;padding-left:13px;padding-right:13px}
+  .brand{gap:8px}
+  .brandtext b{font-size:15px}
+  .topactions{gap:4px}
+  .live{padding:5px 6px;letter-spacing:.1em}
+  .arcade-btn{font-size:10.5px;padding:6px 9px;gap:3px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -266,7 +277,10 @@ body[data-view="p"] .live{display:none}
         <span class="logo" aria-hidden="true">🔥</span>
         <span class="brandtext"><b>도파민 아카이브</b><small>실화만 올리는 심야 사건 수집소</small></span>
       </a>
-      <span class="live"><i aria-hidden="true"></i>LIVE</span>
+      <span class="topactions">
+        <span class="live"><i aria-hidden="true"></i>LIVE</span>
+        <a class="arcade-btn" href="https://muse.ai/s/miso-geimbang-xvxd76xukelyxmj/oDmO0fMxn4jcSZascSEF0kOTDcbnh7IAyi-2HTUhFDk" target="_blank" rel="noopener noreferrer">🕹️ 미소 오락실</a>
+      </span>
     </header>
     <nav class="chips" id="chips" aria-label="카테고리 필터"></nav>
   </div>
