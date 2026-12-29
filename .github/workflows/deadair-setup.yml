@@ -10,7 +10,7 @@ jobs:
       - name: Rename game file and add menu
         run: |
           git mv DeadAir__4__26_btc5.html deadair.html
-          grep -q 'deadair.html' index.html || sed -i 's|\(<a class="arcade-btn" href="arcade.html">.*</a>\)|\1\n      <a class="arcade-btn" href="deadair.html">📻 데드 에어</a>|' index.html
+          grep -q 'href="deadair.html"' index.html || sed -i 's|\(<a class="arcade-btn" href="arcade.html">.*</a>\)|\1\n      <a class="arcade-btn" href="deadair.html">📻 데드 에어</a>|' index.html
           grep -q 'href="deadair.html"' index.html
           git rm -q .github/workflows/deadair-setup.yml
           git config user.name "legendkim86"
